@@ -1,0 +1,16 @@
+[2026-08-12 16:54:19] INFO    Portal atualizado: html/js/portal_dados.js
+[2026-08-12 17:15:36] INFO    ======================================================================
+[2026-08-12 17:15:36] INFO    Central de Prevencao de Riscos — Sincronizacao dos paineis
+[2026-08-12 17:15:37] INFO    Painel da RECEITA sincronizado: receita.html (129 KB).
+[2026-08-12 17:15:37] INFO    Painel da DESPESA sincronizado: despesa.html (168 KB).
+[2026-08-12 17:15:37] INFO    Regenerando os dados da Receita…
+[2026-08-12 17:15:37] INFO    ======================================================================
+[2026-08-12 17:15:37] INFO    RAP — Receita Analytics Preditiva  |  versao 1.0.0
+[2026-08-12 17:15:37] INFO    Iniciando atualizacao automatica…
+[2026-08-12 17:15:37] INFO    Validação concluída: dados consistentes (50 linhas de arrecadação).
+[2026-08-12 17:15:38] INFO    Backup criado: Receita_20260812_171537.xlsx, RAP_dados_20260812_171537.js
+[2026-08-12 17:15:38] INFO    Painel atualizado: html/js/RAP_dados.js
+[2026-08-12 17:15:38] OK      CONCLUIDO COM SUCESSO. Abra html/index.html para visualizar.
+[2026-08-12 17:15:38] INFO    Periodo de referencia: Mai/2026  |  Tributos: ICMS, IPVA, ITCMD, IRRF, FPE
+[2026-08-12 17:15:38] INFO    Portal atualizado: html/js/portal_dados.js
+[2026-08-12 17:19:30] INFO    Portal atualizado: html/js/portal_dados.js

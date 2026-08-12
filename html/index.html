@@ -1,0 +1,136 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal Analítico da Diretoria Central de Contabilidade · COGES Analytics</title>
+<style>
+:root{--navy:#14264A;--navy2:#1F3A6E;--gold:#B8893A;--gold2:#C8A04B;--green:#1F7A4D;--red:#C00000;--amber:#C8772E;--bg:#F6F8FC;--card:#fff;--bd:#E3E9F2;--txt:#23344F;--mut:#6B7A90}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--txt);background:var(--bg)}
+a{text-decoration:none;color:inherit}
+/* ===== Cabeçalho institucional padrão COGES (idêntico aos painéis) ===== */
+header{background:var(--navy);color:#fff}
+.hbar{display:flex;align-items:center;gap:16px;padding:14px 28px}
+.htxt .inst{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#A9C2E6;font-weight:600}
+.htxt h1{font-size:20px;font-weight:700;margin:1px 0}
+.htxt .sub{font-size:12.5px;color:#CddcEf;font-style:italic}
+.htxt .org{font-size:11px;color:#8FAAD0;margin-top:2px}
+.hbar .sp{flex:1}
+.hsearch{position:relative;min-width:300px}
+.hsearch input{width:100%;padding:9px 14px 9px 34px;border:1px solid #2E5496;border-radius:22px;font-size:13px;background:#16294c;color:#fff}
+.hsearch input::placeholder{color:#8FAAD0}.hsearch input:focus{outline:none;border-color:#E6B422}
+.hsearch .mag{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#8FAAD0}
+.hsearch .sugg{position:absolute;top:42px;left:0;right:0;background:#fff;color:var(--txt);border:1px solid var(--bd);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.25);padding:9px;display:none;z-index:40}
+.hsearch .cat{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);padding:5px 6px}
+.hsearch .chip{display:inline-block;margin:3px;padding:5px 10px;background:#EAF0FA;color:var(--navy2);border-radius:16px;font-size:12px;font-weight:600}
+.hstatus{font-size:12px;color:#CddcEf;font-weight:700;background:rgba(255,255,255,.10);padding:7px 13px;border-radius:20px;white-space:nowrap}
+nav{display:flex;background:var(--navy2);border-top:1px solid #2A4D85;overflow-x:auto}
+nav a.tab{background:none;border:none;color:#B9CCE6;padding:12px 18px;font-size:13px;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;display:inline-block}
+nav a.tab:hover{color:#fff}
+nav a.tab.on{color:#fff;border-bottom-color:#E6B422;background:rgba(255,255,255,.06)}
+nav a.tab.soft{color:#6f88ac;cursor:default}
+.ctx{background:#EAF0FA;border-bottom:1px solid var(--bd);color:#2c4066;font-size:13px;line-height:1.55;padding:12px 28px}
+/* ===== Conteúdo ===== */
+.content{padding:22px 28px;max-width:1320px;margin:0 auto;width:100%}
+.sect{display:flex;align-items:center;gap:10px;margin:8px 2px 12px}
+.sect h2{font-size:16px;color:var(--navy);margin:0}.sect .ln{flex:1;height:1px;background:var(--bd)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(184px,1fr));gap:13px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--navy2);border-radius:12px;padding:14px 15px}
+.kpi.gold{border-left-color:var(--gold)}.kpi.red{border-left-color:var(--red)}.kpi.mut{border-left-color:#cdd8ea}
+.kpi .l{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);font-weight:700}
+.kpi .v{font-size:21px;font-weight:900;color:var(--navy);margin-top:4px}.kpi.mut .v{color:#9fb0c8}
+.kpi .s{font-size:11px;color:var(--mut);margin-top:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.ccard{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;display:flex;flex-direction:column;transition:.15s}
+.ccard:hover{box-shadow:0 10px 26px rgba(20,38,74,.12);border-color:var(--gold);transform:translateY(-2px)}
+.ccard .top{display:flex;gap:12px;align-items:flex-start}
+.ccard .ic{width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;background:#EAF0FA;color:var(--navy2)}
+.ccard.c2 .ic{background:#FBF3E6;color:var(--gold)}.ccard.c3 .ic{background:#E3F2E8;color:var(--green)}.ccard.c4 .ic{background:#EDEAF6;color:#6b5aa6}.ccard.c5 .ic{background:#FCEDE9;color:var(--amber)}
+.ccard .cn{font-size:11px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.ccard h3{margin:2px 0 0;font-size:16px;color:var(--navy)}
+.ccard .ind{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0 16px}
+.ccard .ind span{font-size:11px;background:#F2F5FA;color:#41597c;border:1px solid #e5ebf4;border-radius:14px;padding:3px 9px}
+.ccard .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between}
+.ccard .btn{background:var(--navy2);color:#fff;font-weight:700;font-size:13px;padding:9px 16px;border-radius:22px}
+.ccard.c2 .btn{background:var(--gold);color:#14264A}.ccard .btn.off{background:#EAEFF6;color:#8fa1bd;cursor:default}
+.tag{font-size:10px;font-weight:800;padding:3px 9px;border-radius:20px}.tag.on{background:#E3F2E8;color:var(--green)}.tag.br{background:#FBF3E6;color:var(--gold)}
+.alerts{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden}
+.alert{display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid #eef2f8}.alert:last-child{border-bottom:none}
+.alert .dot{width:11px;height:11px;border-radius:50%;flex-shrink:0}
+.dot.critico{background:var(--red)}.dot.alto{background:var(--amber)}.dot.medio{background:#B8893A}.dot.info{background:var(--green)}
+.alert .t{font-size:13.5px;font-weight:600}.alert .o{font-size:11px;color:var(--mut)}
+.alert .lv{margin-left:auto;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.lv.critico{color:var(--red)}.lv.alto{color:var(--amber)}.lv.medio{color:#B8893A}.lv.info{color:var(--green)}
+.foot{text-align:center;padding:22px;color:var(--mut);font-size:11px}
+</style></head><body>
+<header>
+  <div class="hbar">
+    <svg width="52" height="52" viewBox="0 0 100 100"><g transform="skewX(-12)"><rect x="20" y="50" width="13" height="34" fill="#E6B422"/><rect x="40" y="34" width="13" height="50" fill="#2E8B57"/><rect x="60" y="20" width="13" height="64" fill="#A9C2E6"/></g><path d="M12 70 Q50 92 92 52" fill="none" stroke="#A9C2E6" stroke-width="6" stroke-linecap="round"/></svg>
+    <div class="htxt">
+      <div class="inst">Contabilidade Geral do Estado de Rondônia</div>
+      <div class="inst" style="color:#CddcEf;font-weight:700">COGES Analytics — Portal da Diretoria Central de Contabilidade</div>
+      <h1>Portal Analítico da Diretoria Central de Contabilidade · Estado de Rondônia</h1>
+      <div class="sub">"Apoio estratégico à tomada de decisão."</div>
+      <div class="org">Estrutura conforme o Decreto Estadual nº 27.158/2022 · <span id="orgAtu">Última atualização: —</span></div>
+    </div>
+    <div class="sp"></div>
+    <div class="hsearch">
+      <span class="mag">🔎</span>
+      <input id="q" placeholder="Pesquisar UG, credor, empenho, OB, conta, processo…" onfocus="document.getElementById('sugg').style.display='block'" onblur="setTimeout(function(){document.getElementById('sugg').style.display='none'},180)">
+      <div class="sugg" id="sugg"></div>
+    </div>
+    <div class="hstatus" id="hStatus">● Atualizado</div>
+  </div>
+  <nav>
+    <a class="tab on">🏠 Portal</a>
+    <a class="tab" href="receita.html">📈 Receita</a>
+    <a class="tab" href="despesa.html">💰 Despesa</a>
+    <a class="tab soft">🏛️ Patrimônio</a>
+    <a class="tab soft">📊 Demonstrativos</a>
+    <a class="tab" href="conformidade.html">✔️ Conformidade</a>
+    <a class="tab" href="restos_a_pagar.html">⚠️ Restos a Pagar</a>
+    <a class="tab soft">🏦 Conciliação Bancária</a>
+    <a class="tab soft">👥 Atendimento</a>
+    <a class="tab soft">📚 Biblioteca</a>
+    <a class="tab soft">⚙️ Configurações</a>
+  </nav>
+  <div class="ctx">Mais do que números, informação contábil para a tomada de decisão. O Portal Analítico transforma os registros da execução orçamentária, financeira e patrimonial em informações gerenciais claras, organizadas e confiáveis — fortalecendo a governança, a transparência e o controle, e sustentando decisões fundamentadas em informações oficiais.</div>
+</header>
+<div class="content">
+  <div class="sect"><h2>Painel Executivo da Diretoria</h2><div class="ln"></div></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="sect"><h2>Contadorias Centrais</h2><div class="ln"></div></div>
+  <div class="cards" id="cards"></div>
+  <div class="sect" id="duodSect" style="display:none"><h2>Acompanhamento dos Duodécimos — Repasses aos Poderes</h2><div class="ln"></div></div>
+  <div id="duodBox"></div>
+  <div class="sect"><h2>Central de Alertas</h2><div class="ln"></div></div>
+  <div class="alerts" id="alerts"></div>
+  <div class="foot">ESTADO DE RONDÔNIA · CONTABILIDADE GERAL DO ESTADO — COGES · Portal Analítico da Diretoria Central de Contabilidade (COGES Analytics). Documento de apoio à gestão; não substitui os atos oficiais nem as decisões do TCE-RO.</div>
+</div>
+<script>
+/* portal_dados.js — GERADO pelo pipeline. window.PORTAL_DATA. */
+window.PORTAL_DATA = {"status": {"atualizado": "Mai/2026", "bases": 6, "modulos": 5, "statusTxt": "Atualizado", "ugs": 76}, "kpis": [{"l": "Receita Arrecadada", "v": 6657518881.369999, "s": "exercício corrente (bruta)", "c": "navy"}, {"l": "Repasses aos Poderes", "v": 275201759.65, "s": "duodécimo Jul/2026 · acum. ano R$ 1.83 bi", "c": "gold"}, {"l": "Despesa Executada (paga)", "v": 9151657492.150047, "s": "exercício corrente", "c": "navy"}, {"l": "Restos a Pagar (potencial)", "v": 2818810647.149826, "s": "empenhado − pago", "c": "gold"}, {"l": "Empenhos para Depuração", "v": 856130731.35, "s": "5924 empenhos · 51 UGs · 5 fontes deficitárias", "c": "red"}, {"l": "Notas de Inconsistência (NIC)", "v": null, "s": "base em implantação", "c": "mut"}, {"l": "Unidades Gestoras Monitoradas", "v": 76, "s": "despesa", "c": "navy", "int": true}, {"l": "Indícios em Monitoramento", "v": 400, "s": "despesa · red flags", "c": "gold", "int": true}, {"l": "Alertas Críticos", "v": 400, "s": "prioridade máxima", "c": "red", "int": true}], "duodecimos": {"mes": "Jul/2026", "base": 1095984705.9, "linhas": [{"poder": "ALE", "coef": 0.0477, "valor": 52278470.47}, {"poder": "TJ", "coef": 0.1129, "valor": 123736673.3}, {"poder": "MPE", "coef": 0.0498, "valor": 54580038.35}, {"poder": "TCE", "coef": 0.0254, "valor": 27838011.53}, {"poder": "DPE", "coef": 0.0153, "valor": 16768566.0}], "totalPoderes": 275201759.65, "execRetido": 820782946.25, "acumPoderes": 1825782767.64, "nMeses": 7}, "contadorias": [{"n": "Contadoria Central de Conciliação Bancária", "p": "Painel de Acompanhamento da Receita", "ic": "📈", "cls": "c1", "ind": ["Receita arrecadada", "Receita prevista", "Excesso de arrecadação", "Repasses aos Poderes", "Conciliações", "Ordens Bancárias", "Domicílios Bancários", "Séries históricas"], "link": "receita.html", "status": "ativo"}, {"n": "Contadoria Central de Prevenção e Riscos das Contas de Governo", "p": "Painel de Inteligência da Despesa", "ic": "🛡️", "cls": "c2", "ind": ["Empenhos", "Liquidação", "Pagamentos", "Restos a pagar", "Disponibilidade financeira", "Créditos adicionais", "Precatórios", "Red flags"], "link": "despesa.html", "status": "ativo"}, {"n": "Central de Prevenção de Riscos das Contas de Governo (CPRCVG)", "p": "Monitoramento de Restos a Pagar", "ic": "📌", "cls": "c2", "ind": ["Restos a pagar processados", "RP não processados", "Prescrição / cancelamento", "Suporte financeiro", "Por UG / fonte", "Relatório executivo"], "link": "restos_a_pagar.html", "status": "ativo"}, {"n": "Contadoria Central de Conformidade Contábil", "p": "Conformidade e Qualidade da Informação", "ic": "✔", "cls": "c3", "ind": ["Saldos alongados", "MSC", "SICONFI", "Plano de contas", "Eventos", "NIC", "Saldos irrisórios", "Convênios", "Qualidade da informação"], "link": "conformidade.html", "status": "ativo"}, {"n": "Central de Prevenção de Riscos das Contas de Governo (CPRCVG)", "p": "Disponibilidade Financeira", "ic": "🏦", "cls": "c2", "ind": ["Superávit/déficit por fonte", "Empenhos para depuração", "Depuração por UG", "Suficiência de caixa", "Fontes deficitárias", "Lastro dos empenhos"], "link": "disponibilidade.html", "status": "ativo"}, {"n": "Central de Prevenção de Riscos das Contas de Governo (CPRCVG)", "p": "Despesa sem Prévio Empenho", "ic": "⛔", "cls": "c2", "ind": ["Passivo sem execução orçamentária", "Pagamentos sem empenho prévio", "Liquidação sem empenho", "Por UG / credor / fonte", "Art. 60 da Lei 4.320/64", "Indícios e regularização"], "link": "", "status": "breve"}, {"n": "Contadoria Central de Análise de Demonstrativos Contábil-Financeiros", "p": "Demonstrativos e Consolidação", "ic": "📊", "cls": "c4", "ind": ["Balanço Geral", "Balanços", "Demonstrativos", "Patrimônio", "Indicadores fiscais", "Consolidação"], "link": "", "status": "breve"}, {"n": "Contadoria Central de Atendimento ao Usuário", "p": "Atendimento e Cadastros", "ic": "👥", "cls": "c5", "ind": ["Usuários", "Cadastros", "Diárias", "Suprimentos de fundos", "Credores", "Fornecedores", "Domicílios bancários", "Estatísticas de atendimento"], "link": "", "status": "breve"}], "alertas": [{"nivel": "alto", "t": "Disponibilidade: empenhos a liquidar sem lastro financeiro em fontes deficitárias — candidatos à depuração", "o": "Disponibilidade Financeira · Depuração por UG"}, {"nivel": "critico", "t": "Despesa: indícios de pagamento superior à liquidação", "o": "Inteligência da Despesa · Red Flag"}, {"nivel": "alto", "t": "Despesa: indícios de fracionamento em dispensas de licitação", "o": "Inteligência da Despesa · Red Flag"}, {"nivel": "medio", "t": "Receita: ICMS-Comunicação em retração no período", "o": "Acompanhamento da Receita · Raio X do ICMS"}, {"nivel": "info", "t": "Repasses de jul–dez/2024 conferidos por OB e ratificados pelo TCE-RO", "o": "Acompanhamento da Receita · Conciliação"}], "busca": ["Unidade Gestora", "Credor", "Fonte", "Conta Contábil", "Evento", "Empenho", "Liquidação", "Ordem Bancária", "Receita", "Processo", "Exercício", "Município", "Servidor", "Documento"]};
+
+</script>
+<script>
+var PD=window.PORTAL_DATA||{status:{atualizado:"—",bases:0,modulos:0,statusTxt:"Sem dados",ugs:0},kpis:[],contadorias:[],alertas:[],busca:[]};
+var brl=function(v){return v==null?"—":"R$ "+(v/1e9>=1?(v/1e9).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+" bi":(v/1e6).toLocaleString("pt-BR",{maximumFractionDigits:1})+" mi");};
+var intf=function(v){return v==null?"—":Number(v).toLocaleString("pt-BR");};
+document.getElementById('orgAtu').textContent='Última atualização: '+PD.status.atualizado+' · '+PD.status.bases+' bases · '+PD.status.modulos+' módulos';
+document.getElementById('hStatus').textContent='● '+PD.status.statusTxt+' · '+PD.status.atualizado;
+document.getElementById('kpis').innerHTML=(PD.kpis||[]).map(function(k){var v=k.int?intf(k.v):brl(k.v);return '<div class="kpi '+(k.c||'')+'"><div class="l">'+k.l+'</div><div class="v">'+v+'</div><div class="s">'+(k.s||'')+'</div></div>';}).join('');
+document.getElementById('cards').innerHTML=(PD.contadorias||[]).map(function(c){var ativo=c.status==='ativo';var btn=ativo?'<a class="btn" href="'+c.link+'">Acessar painel ›</a>':'<span class="btn off">Em implantação</span>';var tag=ativo?'<span class="tag on">● Ativo</span>':'<span class="tag br">Em implantação</span>';return '<div class="ccard '+c.cls+'"><div class="top"><div class="ic">'+c.ic+'</div><div><div class="cn">'+c.n+'</div><h3>'+c.p+'</h3></div></div><div class="ind">'+c.ind.map(function(i){return '<span>'+i+'</span>';}).join('')+'</div><div class="foot">'+btn+tag+'</div></div>';}).join('');
+(function(){var d=PD.duodecimos;if(!d)return;
+ document.getElementById('duodSect').style.display='';
+ var pc=function(c){return (c*100).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+"%";};
+ var rows=d.linhas.map(function(l){return '<tr><td style="text-align:left;padding:6px 10px;border-bottom:1px solid #eef2f8">'+l.poder+'</td><td style="text-align:right;padding:6px 10px;border-bottom:1px solid #eef2f8;color:#6B7A90">'+pc(l.coef)+'</td><td style="text-align:right;padding:6px 10px;border-bottom:1px solid #eef2f8;font-weight:700">'+brl(l.valor)+'</td></tr>';}).join('');
+ document.getElementById('duodBox').innerHTML='<div style="background:#fff;border:1px solid #E3E9F2;border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:1.1fr 1fr;gap:22px" class="duodgrid">'+
+  '<div><div style="font-size:12px;color:#6B7A90;text-transform:uppercase;letter-spacing:.05em;font-weight:700">Repasse do mês · '+d.mes+'</div>'+
+  '<div style="font-size:28px;font-weight:900;color:#14264A;margin:6px 0">'+brl(d.totalPoderes)+'</div>'+
+  '<div style="font-size:12.5px;color:#6B7A90;line-height:1.6">Base de arrecadação (competência anterior): <b>R$ '+d.base.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+'</b>.<br>Acumulado aos Poderes no ano ('+d.nMeses+' meses): <b>'+brl(d.acumPoderes)+'</b>.<br>Metodologia IN 48/TCE-RO · coeficientes da LDO 2026 (EC 176/2025).</div>'+
+  '<a class="btn" href="receita.html" style="display:inline-block;margin-top:12px">Ver série histórica dos duodécimos ›</a></div>'+
+  '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th style="text-align:left;padding:7px 10px;background:#1F3A6E;color:#fff">Poder</th><th style="text-align:right;padding:7px 10px;background:#1F3A6E;color:#fff">Coef.</th><th style="text-align:right;padding:7px 10px;background:#1F3A6E;color:#fff">Repasse '+d.mes+'</th></tr></thead><tbody>'+rows+
+  '<tr><td style="text-align:left;padding:8px 10px;font-weight:800">Total Poderes</td><td></td><td style="text-align:right;padding:8px 10px;font-weight:800;color:#B8893A">'+brl(d.totalPoderes)+'</td></tr></tbody></table></div></div>';
+})();
+var NL={critico:"Crítico",alto:"Alto",medio:"Médio",info:"Informativo"};
+document.getElementById('alerts').innerHTML=(PD.alertas||[]).map(function(a){return '<div class="alert"><span class="dot '+a.nivel+'"></span><div><div class="t">'+a.t+'</div><div class="o">'+a.o+'</div></div><span class="lv '+a.nivel+'">'+NL[a.nivel]+'</span></div>';}).join('');
+document.getElementById('sugg').innerHTML='<div class="cat">Pesquisa global — categorias</div>'+(PD.busca||[]).map(function(x){return '<span class="chip">'+x+'</span>';}).join('')+'<div class="cat" style="margin-top:6px">A pesquisa integral entre bases é ativada à medida que os módulos são carregados.</div>';
+</script>
+</body></html>

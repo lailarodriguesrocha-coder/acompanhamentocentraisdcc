@@ -1,0 +1,30 @@
+[2026-07-04 10:33:59] INFO    ======================================================================
+[2026-07-04 10:33:59] INFO    Central de Prevencao de Riscos — Sincronizacao dos paineis
+[2026-07-04 10:33:59] INFO    Painel da RECEITA sincronizado: receita.html (129 KB).
+[2026-07-04 10:33:59] INFO    Painel da DESPESA sincronizado: despesa.html (76 KB).
+[2026-07-04 10:33:59] INFO    Regenerando os dados da Receita…
+[2026-07-04 10:33:59] INFO    ======================================================================
+[2026-07-04 10:33:59] INFO    RAP — Receita Analytics Preditiva  |  versao 1.0.0
+[2026-07-04 10:33:59] INFO    Iniciando atualizacao automatica…
+[2026-07-04 10:33:59] INFO    Validação concluída: dados consistentes (50 linhas de arrecadação).
+[2026-07-04 10:33:59] INFO    Backup criado: Receita_20260704_103359.xlsx, RAP_dados_20260704_103359.js
+[2026-07-04 10:33:59] INFO    Painel atualizado: html/js/RAP_dados.js
+[2026-07-04 10:33:59] OK      CONCLUIDO COM SUCESSO. Abra html/index.html para visualizar.
+[2026-07-04 10:33:59] INFO    Periodo de referencia: Mai/2026  |  Tributos: ICMS, IPVA, ITCMD, IRRF, FPE
+[2026-07-04 11:19:34] INFO    Portal atualizado: html/js/portal_dados.js
+[2026-07-04 11:19:50] INFO    ======================================================================
+[2026-07-04 11:19:50] INFO    Central de Prevencao de Riscos — Sincronizacao dos paineis
+[2026-07-04 11:19:50] INFO    Painel da RECEITA sincronizado: receita.html (129 KB).
+[2026-07-04 11:19:50] INFO    Painel da DESPESA sincronizado: despesa.html (76 KB).
+[2026-07-04 11:19:50] INFO    Regenerando os dados da Receita…
+[2026-07-04 11:19:50] INFO    ======================================================================
+[2026-07-04 11:19:50] INFO    RAP — Receita Analytics Preditiva  |  versao 1.0.0
+[2026-07-04 11:19:50] INFO    Iniciando atualizacao automatica…
+[2026-07-04 11:19:50] INFO    Validação concluída: dados consistentes (50 linhas de arrecadação).
+[2026-07-04 11:19:51] INFO    Backup criado: Receita_20260704_111950.xlsx, RAP_dados_20260704_111950.js
+[2026-07-04 11:19:51] INFO    Painel atualizado: html/js/RAP_dados.js
+[2026-07-04 11:19:51] OK      CONCLUIDO COM SUCESSO. Abra html/index.html para visualizar.
+[2026-07-04 11:19:51] INFO    Periodo de referencia: Mai/2026  |  Tributos: ICMS, IPVA, ITCMD, IRRF, FPE
+[2026-07-04 11:19:51] INFO    Portal atualizado: html/js/portal_dados.js
+[2026-07-04 11:29:20] INFO    Portal atualizado: html/js/portal_dados.js
+[2026-07-04 11:49:31] INFO    Portal atualizado: html/js/portal_dados.js

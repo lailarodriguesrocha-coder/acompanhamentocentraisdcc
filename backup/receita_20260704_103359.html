@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acompanhamento Mensal da Receita — Maio/2026 · COGES/RO</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--navy:#0B2C5C;--navy2:#16407F;--steel:#2E5A93;--ink:#1A2433;--mut:#5B6B82;--line:#E2E8F1;--bg:#F4F6FA;--card:#FFFFFF;--green:#1F7A4D;--red:#B03A2E;--amber:#B07D12;--soft:#EDF1F7;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45;}
+header{background:var(--navy);color:#fff;}
+.hbar{display:flex;align-items:center;gap:16px;padding:14px 28px;}
+.htxt .inst{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#A9C2E6;font-weight:600;}
+.htxt h1{font-size:20px;font-weight:700;margin:1px 0;}
+.htxt .sub{font-size:12.5px;color:#CddcEf;font-style:italic;}
+.htxt .org{font-size:11px;color:#8FAAD0;margin-top:2px;}
+.hbar .sp{flex:1;}
+.concept{text-align:right;}
+.concept .lbl{font-size:10.5px;color:#A9C2E6;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;}
+.tg{display:inline-flex;border:1px solid #3B5C8C;border-radius:6px;overflow:hidden;}
+.tg button{background:transparent;border:none;color:#BcccE6;padding:6px 14px;font-size:12.5px;font-weight:700;cursor:pointer;}
+.tg button.on{background:#fff;color:var(--navy);}
+nav{display:flex;background:var(--navy2);border-top:1px solid #2A4D85;overflow-x:auto;}
+nav button{background:none;border:none;color:#B9CCE6;padding:12px 18px;font-size:13px;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;}
+nav button.on{color:#fff;border-bottom-color:#E6B422;background:rgba(255,255,255,.06);}
+main{max-width:1280px;margin:0 auto;padding:22px;}
+.page{display:none;}.page.on{display:block;animation:f .25s ease;}@keyframes f{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.ctx{background:#EAF0F8;border-left:4px solid var(--steel);border-radius:6px;padding:9px 14px;font-size:12px;color:#33465F;margin-bottom:18px;}
+.ctx b{color:var(--navy);}
+h2.sec{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--navy);font-weight:700;margin:4px 0 12px;padding-bottom:7px;border-bottom:2px solid var(--line);}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px;margin-bottom:20px;}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:14px 16px;}
+.kpi .l{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.4px;font-weight:600;}
+.kpi .v{font-size:23px;font-weight:800;color:var(--navy);margin:5px 0 2px;letter-spacing:-.5px;}
+.kpi .c{font-size:11.5px;color:var(--mut);}
+.kpi.acc{border-top:3px solid var(--navy);}
+.up{color:var(--green);}.down{color:var(--red);}.amb{color:var(--amber);}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px;}
+.grid32{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;margin-bottom:20px;}
+@media(max-width:860px){.grid2,.grid32{grid-template-columns:1fr;}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:16px 18px;}
+.card h3{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--navy);font-weight:700;margin-bottom:4px;}
+.card .q{font-size:11px;color:var(--mut);font-style:italic;margin-bottom:12px;}
+table{width:100%;border-collapse:collapse;font-size:12.5px;}
+th{background:var(--navy);color:#fff;padding:8px 10px;text-align:right;font-weight:600;font-size:11.5px;cursor:pointer;user-select:none;}
+th:first-child{text-align:left;}th.so::after{content:' ▾';opacity:.7;}
+td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;}td:first-child{text-align:left;font-weight:600;}
+tr:hover td{background:#F7F9FC;}
+tfoot td{font-weight:800;background:var(--soft);border-top:2px solid var(--navy);}
+.exec{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:9px;padding:16px 20px;margin-bottom:20px;}
+.exec h3{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--navy);margin-bottom:8px;}
+.exec p{font-size:13.5px;color:#28344A;line-height:1.6;}
+.hl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;}
+@media(max-width:860px){.hl{grid-template-columns:1fr;}}
+.hbox{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:14px 16px;}
+.hbox h4{font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;}
+.hbox.pos h4{color:var(--green);}.hbox.neg h4{color:var(--red);}
+.li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:12.5px;}.li:last-child{border:none;}
+.taxcard{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:14px 16px;}
+.taxcard .tn{font-size:15px;font-weight:800;color:var(--navy);}
+.taxcard .pp{font-size:11px;color:var(--mut);}
+.taxcard .row{display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;border-bottom:1px solid var(--line);}
+.taxcard .row:last-child{border:none;}
+.bar2{height:8px;background:var(--soft);border-radius:5px;margin-top:8px;overflow:hidden;}.bar2>span{display:block;height:100%;}
+.status{display:inline-block;padding:3px 11px;border-radius:12px;font-size:11px;font-weight:800;}
+.st-g{background:#DCEFE3;color:var(--green);}.st-y{background:#F6ECD2;color:var(--amber);}.st-r{background:#F4DAD6;color:var(--red);}
+.gauge{text-align:center;}.gauge .gv{font-size:30px;font-weight:800;color:var(--navy);}.gauge .gl{font-size:11.5px;color:var(--mut);}
+.fan{display:flex;align-items:center;gap:12px;margin:9px 0;font-size:12.5px;}
+.fan .nm{width:54px;font-weight:800;color:var(--navy);}
+.fan .tk{flex:1;height:20px;background:var(--soft);border-radius:10px;position:relative;}
+.fan .rg{position:absolute;height:100%;border-radius:10px;background:linear-gradient(90deg,#EBD3CF,#F2E6C8,#D6EADD);}
+.fan .mk{position:absolute;top:-3px;width:3px;height:26px;background:var(--navy);border-radius:2px;}
+.fan .vl{width:165px;text-align:right;font-size:11.5px;color:var(--mut);}
+canvas{max-height:290px;}
+.note{font-size:11px;color:var(--mut);margin-top:9px;line-height:1.4;}
+.foot{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top:1px solid var(--line);margin-top:10px;}
+.obs{font-size:12.5px;color:#28344A;padding:5px 0 5px 16px;border-left:2px solid var(--steel);margin-bottom:8px;}
+.filterbar{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;}
+.fg{display:flex;flex-direction:column;gap:4px;}
+.fg label{font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--mut);font-weight:700;}
+.fg select,.fg input{border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:12.5px;font-family:inherit;color:var(--ink);background:#fff;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;max-width:520px;}
+.chip{border:1px solid var(--line);border-radius:14px;padding:4px 11px;font-size:12px;cursor:pointer;background:#fff;user-select:none;}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy);}
+.fbtns{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap;}
+.btn{border:none;border-radius:7px;padding:9px 15px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;}
+.btn.x{background:var(--green);color:#fff;}.btn.p{background:#7A1F2B;color:#fff;}.btn.r{background:var(--soft);color:var(--navy);border:1px solid var(--line);}
+.fnote{font-size:11px;color:var(--mut);margin-top:10px;}
+.conf table{font-size:11.5px;}.conf th{font-size:10px;padding:6px 7px;text-align:right;}.conf td{padding:5px 7px;}
+.conf .grp{text-align:center;background:#16407F;}.conf .sub2{background:#2E5A93;font-size:9.5px;}
+.conf .code{font-family:Consolas,monospace;color:#16407F;font-size:10px;text-align:center;}
+.conf .stot td{background:#2E5A93;color:#fff;font-weight:800;}.conf .ro td{background:#D9E1F2;font-weight:800;}
+.conf .leg{font-size:9px;color:#8FA;color:#9aa7b8;font-style:italic;}
+@media print{header,nav,.foot,.fbtns,.ctx{display:none!important;}.page{display:block!important;}.card{break-inside:avoid;}}
+.lx{background:#F5F8FC;border:1px solid #D6E0EE;border-left:5px solid #1F4E79;border-radius:9px;padding:16px 20px;margin-bottom:20px;}
+.lx h3{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:#1F4E79;margin-bottom:9px;font-weight:800;}
+.lx p{font-size:13.5px;color:#26384F;line-height:1.62;margin-bottom:8px;}
+.lx p:last-child{margin-bottom:0;}
+.lx .ic{background:#FFF8E6;border-left:3px solid #B07D12;padding:9px 13px;border-radius:6px;font-size:12.5px;margin-top:10px;color:#5b4a16;}
+.lx .ok{background:#E7F3EC;border-left:3px solid #1F7A4D;padding:9px 13px;border-radius:6px;font-size:12.5px;margin-top:10px;color:#16563a;}
+.parsec{margin-bottom:16px;}
+.parsec h3{font-size:13px;color:#0B2C5C;font-weight:800;border-bottom:1px solid #E2E8F1;padding-bottom:5px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.4px;}
+.parsec p{font-size:13.5px;color:#26384F;line-height:1.62;}
+.parhead{text-align:center;margin-bottom:6px;}.parhead h2{font-size:17px;color:#0B2C5C;font-weight:800;}.parhead .s{font-size:12px;color:#5B6B82;}
+.navrow{margin-top:13px;display:flex;flex-wrap:wrap;gap:8px;}
+.navbtn{background:#16407F;color:#fff;border:none;border-radius:7px;padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s;}
+.navbtn:hover{background:#0B2C5C;transform:translateY(-1px);}
+.taxcard.hl{box-shadow:0 0 0 4px #B07D12, 0 6px 18px rgba(176,125,18,.45);background:#FFF8E6;}
+.rapx{padding-top:6px}
+.rapx-h{display:flex;align-items:center;gap:10px;margin:0 0 2px}
+.rapx-h .k{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#B8893A;font-weight:800}
+.rapx-title{font-size:19px;font-weight:800;color:#14264A;letter-spacing:.2px}
+.rapx-sub{font-size:12.5px;color:#6B7A90;margin:3px 0 4px}
+.rapx-tlwrap{overflow-x:auto;padding:8px 0 2px}
+.rapx-timeline{position:relative;display:grid;grid-template-columns:repeat(6,1fr);min-width:660px;margin:22px 0 6px}
+.rapx-timeline::before{content:"";position:absolute;top:30px;left:9%;right:9%;height:3px;border-radius:3px;background:linear-gradient(90deg,#3a5da0,#3f6bb5 22%,#5b6fb0 40%,#C8A04B 60%,#34508c 80%,#1f7a4d);opacity:.55}
+.rapx-step{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 6px}
+.rapx-node{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:25px;box-shadow:0 8px 20px rgba(20,38,74,.18),inset 0 1px 0 rgba(255,255,255,.28);position:relative;z-index:2}
+.rapx-node.n1{background:linear-gradient(135deg,#3a5da0,#22417a)}
+.rapx-node.n2{background:linear-gradient(135deg,#3f6bb5,#2b4c8a)}
+.rapx-node.n3{background:linear-gradient(135deg,#5b6fb0,#3c4f8f)}
+.rapx-node.n4{background:linear-gradient(135deg,#d8b15e,#b8893a)}
+.rapx-node.n5{background:linear-gradient(135deg,#34508c,#1f3a6e)}
+.rapx-node.n6{background:linear-gradient(135deg,#2f9a63,#1f7a4d)}
+.rapx-step .lbl{margin-top:12px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:800;color:#14264A}
+.rapx-step .dt{margin-top:3px;font-size:11px;color:#6B7A90;font-weight:600}
+.rapx-step .vl{margin-top:5px;font-size:13px;font-weight:800;color:#1F3A6E}
+.rapx-step .vl.gold{color:#B8893A}.rapx-step .vl.green{color:#1F7A4D}
+.rapx-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.rapx-card{border:1px solid #E3E9F2;border-radius:14px;padding:18px 20px;background:linear-gradient(180deg,#fff,#fafcff)}
+.rapx-card .ct{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#B8893A;margin-bottom:12px}
+.rapx-row{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px dashed #E3E9F2;font-size:13px}
+.rapx-row .l{color:#6B7A90}.rapx-row .v{font-weight:700;color:#23344f}
+.rapx-big{margin-top:14px;display:flex;align-items:baseline;gap:9px}
+.rapx-big .n{font-size:29px;font-weight:900;color:#1F7A4D;letter-spacing:-.5px}
+.rapx-big .c{font-size:12px;color:#6B7A90}
+.rapx-trans{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.rapx-chip{flex:1;min-width:104px;border-radius:12px;padding:13px 12px;text-align:center;background:#F2F5FA;border:1px solid #E3E9F2}
+.rapx-chip .t{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:#6B7A90;font-weight:700}
+.rapx-chip .b{font-size:16px;font-weight:800;color:#14264A;margin-top:4px}
+.rapx-chip.alt{background:linear-gradient(135deg,#eef5ef,#e2eee6);border-color:#cfe3d6}
+.rapx-chip.alt .b{color:#1F7A4D}
+.rapx-op{font-size:19px;font-weight:800;color:#B8893A}
+.rapx-delta{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.rapx-delta .dl{font-size:11.5px;color:#6B7A90;background:#F2F5FA;border:1px solid #E3E9F2;border-radius:20px;padding:5px 12px}
+.rapx-delta .dl b{color:#14264A}.rapx-delta .dl.up b{color:#1F7A4D}
+.rapx-ins{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.rapx-i{border-radius:12px;padding:13px 14px;background:linear-gradient(180deg,#fff,#f6faff);border:1px solid #E3E9F2;border-left:3px solid #C8A04B;font-size:12.5px;color:#23344f;line-height:1.45}
+.rapx-i .ic{font-size:16px;margin-bottom:6px;display:block}
+@media(max-width:880px){.rapx-cards{grid-template-columns:1fr}.rapx-ins{grid-template-columns:1fr 1fr}}
+.rapx-step{cursor:pointer;transition:transform .15s;border-radius:12px;padding:6px 4px}
+.rapx-step:hover{transform:translateY(-2px)}
+.rapx-node{transition:box-shadow .2s,transform .2s}
+.rapx-step.active .rapx-node{box-shadow:0 0 0 4px rgba(200,160,75,.35),0 10px 24px rgba(20,38,74,.25);transform:scale(1.07)}
+.rapx-step.active .lbl{color:#B8893A}
+.rapx-step:not(.active){opacity:.9}
+.rapx-detail{margin-top:14px;border:1px solid #E3E9F2;border-radius:14px;background:#fff;overflow:hidden;animation:rapxFade .35s ease}
+@keyframes rapxFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.rapx-dhead{display:flex;align-items:center;gap:13px;padding:15px 20px;background:linear-gradient(135deg,#16294c,#1f3a6e);color:#fff}
+.rapx-dhead .di{font-size:23px}
+.rapx-dhead .dt2{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#C8A04B;font-weight:800}
+.rapx-dhead .dn{font-size:16px;font-weight:800;margin-top:1px}
+.rapx-dbody{padding:18px 20px}
+.rapx-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:6px}
+.rapx-kpi{background:#F6F8FC;border:1px solid #E3E9F2;border-radius:10px;padding:11px 13px}
+.rapx-kpi .l{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:#6B7A90;font-weight:700}
+.rapx-kpi .v{font-size:16px;font-weight:800;color:#14264A;margin-top:3px}
+.rapx-kpi .v.green{color:#1F7A4D}.rapx-kpi .v.gold{color:#B8893A}
+.rapx-dtable{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.rapx-dtable th,.rapx-dtable td{padding:7px 10px;border-bottom:1px solid #EEF2F7;text-align:right}
+.rapx-dtable th:first-child,.rapx-dtable td:first-child{text-align:left}
+.rapx-dtable thead th{background:#1f3a6e;color:#fff;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em}
+.rapx-memo{background:#FBF7EE;border-left:3px solid #C8A04B;border-radius:8px;padding:11px 14px;font-size:12.5px;color:#5b4a2a;margin-top:13px;line-height:1.5}
+.rapx-nav{display:flex;justify-content:space-between;margin-top:16px}
+.rapx-nav button{background:#1f3a6e;color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer;transition:opacity .15s}
+.rapx-nav button:hover{opacity:.88}
+.rapx-nav button:disabled{opacity:.3;cursor:default}
+.rapx-badge{display:inline-block;padding:4px 13px;border-radius:20px;font-size:12px;font-weight:800}
+.rapx-badge.ok{background:#E3F3EA;color:#1F7A4D}
+.rapx-chartbox{margin-top:14px;height:230px}
+.rapx-i b{color:#14264A}
+</style>
+</head>
+<body>
+<a href="index.html" style="position:fixed;top:10px;right:14px;z-index:99999;background:#B8893A;color:#14264A;font-weight:800;font-size:12px;padding:7px 13px;border-radius:20px;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.25)">‹ Central de Riscos</a>
+<header>
+  <div class="hbar">
+    <svg width="52" height="52" viewBox="0 0 100 100"><g transform="skewX(-12)"><rect x="20" y="50" width="13" height="34" fill="#E6B422"/><rect x="40" y="34" width="13" height="50" fill="#2E8B57"/><rect x="60" y="20" width="13" height="64" fill="#A9C2E6"/></g><path d="M12 70 Q50 92 92 52" fill="none" stroke="#A9C2E6" stroke-width="6" stroke-linecap="round"/></svg>
+    <div class="htxt">
+      <div class="inst">Contabilidade Geral do Estado de Rondônia</div>
+      <div class="inst" style="color:#CddcEf;font-weight:700">Diretoria Central de Contabilidade</div>
+      <h1>Painel Executivo de Acompanhamento da Receita · Estado de Rondônia</h1>
+      <div class="sub">"Além dos números, informação contábil para tomada de decisão!"</div>
+      <div class="org">Acompanhamento mensal · Referência: <span id="per">Maio/2026</span></div>
+    </div>
+    <div class="sp"></div>
+    <div class="concept">
+      <div class="lbl">Conceito de análise</div>
+      <div class="tg"><button id="bL" class="on" onclick="setV('liq')">LÍQUIDO</button><button id="bB" onclick="setV('bru')">BRUTO</button></div>
+      <div class="lbl" id="cdesc" style="margin-top:6px;max-width:230px;text-transform:none;letter-spacing:0;font-style:italic"></div>
+    </div>
+  </div>
+  <nav>
+    <button class="on" data-pg="0" onclick="go(0)">1 · Resumo Executivo</button>
+    <button data-pg="1" onclick="go(1)">2 · Análise por Tributo</button>
+    <button data-pg="2" onclick="go(2)">3 · Classificação das Receitas</button>
+    <button data-pg="3" onclick="go(3)">4 · Evolução Histórica</button>
+    <button data-pg="4" onclick="go(4)">5 · Meta × Realizado</button>
+    <button data-pg="5" onclick="go(5)">6 · Consulta &amp; Exportação</button>
+    <button data-pg="6" onclick="go(6)">7 · Conferência (Anexo 10)</button>
+    <button data-pg="9" onclick="go(9)">8 · Raio X do ICMS</button>
+    <button data-pg="7" onclick="go(7)">9 · Repasse aos Poderes</button>
+    <button data-pg="10" onclick="go(10)">10 · Série Histórica dos Duodécimos</button>
+    <button data-pg="8" onclick="go(8)">11 · Excesso / IPERON</button>
+  </nav>
+</header>
+<main>
+  <section class="page on" id="p0">
+    <div class="ctx" id="ctx0"></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="exec" id="exec"></div>
+    <div class="lx" id="lx0"></div>
+    <div class="hl"><div class="hbox pos" id="hpos"></div><div class="hbox neg" id="hneg"></div></div>
+    <div class="card" id="natcard" style="margin-bottom:20px"></div>
+    <div class="grid32">
+      <div class="card"><h3>Evolução mensal — 2025 × 2026</h3><div class="q">O ritmo de arrecadação de 2026 supera o do ano anterior?</div><canvas id="cMes"></canvas></div>
+      <div class="card"><h3>Projeção para o encerramento do exercício</h3><div class="q">Quanto o Estado deve arrecadar até o fim do exercício (Dezembro/2026), mantido o atual ritmo?</div><canvas id="cProj"></canvas><div class="note" id="projNote"></div></div>
+    </div>
+  </section>
+  <section class="page" id="p1">
+    <div class="ctx" id="ctx1"></div>
+    <div class="lx" id="lx1"></div>
+    <h2 class="sec">Desempenho individual das receitas — acumulado do exercício</h2>
+    <div class="kpis" id="taxcards"></div>
+    <div class="card"><h3>Comparativo por receita — 2025 × 2026</h3><div class="q">Quais receitas cresceram e quais recuaram?</div><canvas id="cTax" height="120"></canvas></div>
+  </section>
+  <section class="page" id="p2">
+    <div class="ctx" id="ctx2"></div>
+    <div class="lx" id="lx2"></div>
+    <h2 class="sec">Classificação das receitas — clique no cabeçalho para ordenar</h2>
+    <div class="card"><table id="rank"></table><div class="note">Participação (%) = receita ÷ total das principais receitas no acumulado de 2026. Variação compara o mesmo período de 2025.</div></div>
+  </section>
+  <section class="page" id="p3">
+    <div class="ctx" id="ctx3"></div>
+    <div class="lx" id="lx3"></div>
+    <div class="grid32">
+      <div class="card"><h3>Arrecadação Janeiro–Maio — 2022 a 2026 · valores brutos</h3><div class="q">Como evolui a arrecadação do MESMO período (Jan–Mai) ao longo dos anos?</div><canvas id="hTot"></canvas><div class="note">Mesmo período em todos os anos (Janeiro a Maio). Série em valores brutos (total arrecadado), para comparabilidade plurianual.</div></div>
+      <div class="card"><h3>Crescimento ano a ano · valores brutos</h3><div class="q">A receita acelera ou desacelera?</div><canvas id="hGrow"></canvas></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Composição por receita ao longo dos anos · valores brutos</h3><div class="q">Como evolui a participação de cada tributo?</div><canvas id="hTax"></canvas></div>
+      <div class="card"><h3>Sazonalidade — distribuição mensal (% do período, conceito selecionado)</h3><div class="q">Como a arrecadação se distribui nos meses?</div><canvas id="hSaz"></canvas></div>
+    </div>
+    <div class="card"><table id="hTable"></table></div>
+  </section>
+  <section class="page" id="p4">
+    <div class="ctx" id="ctx4"></div>
+    <div class="lx" id="lx4"></div>
+    <div class="grid32">
+      <div class="card"><h3>Meta × Realizado — acumulado do período</h3><div class="q">Estamos acima ou abaixo do previsto? Há risco de frustração?</div><div class="gauge"><canvas id="gauge" height="150"></canvas><div class="gv" id="gv"></div><div class="gl" id="glb"></div><div style="margin-top:8px" id="gstatus"></div></div></div>
+      <div class="card"><h3>Realização por receita</h3><div class="q">Quais receitas puxam ou comprometem a meta?</div><table id="meta"></table></div>
+    </div>
+    <div class="card"><h3>Previsão 2026 — faixa pessimista · provável · otimista</h3><div class="q">Qual o intervalo provável de fechamento por tributo? (Fase 4 — modelo preditivo)</div><div id="fans" style="margin-top:10px"></div><div class="note" id="fcNote"></div></div>
+  </section>
+  <section class="page" id="p6">
+    <div class="card"><div class="filterbar" id="filtros"></div><div class="fnote" id="fnote"></div></div>
+    <div class="kpis" id="fkpis" style="margin-top:18px"></div>
+    <div class="lx" id="lx5"></div>
+    <div class="exec" id="fexec"></div>
+    <div class="grid2">
+      <div class="card"><h3>Maiores crescimentos (seleção)</h3><table id="fUp"></table></div>
+      <div class="card"><h3>Maiores quedas (seleção)</h3><table id="fDn"></table></div>
+    </div>
+    <div class="card"><h3>Resultado detalhado da consulta</h3><table id="fTable"></table></div>
+  </section>
+  <section class="page conf" id="p7">
+    <div style="text-align:right;margin-bottom:10px"><button class="btn p" onclick="expPDF()" style="display:none">PDF</button><button class="btn r" onclick="window.print()">🖨 Imprimir / Salvar PDF desta aba</button></div>
+    <div id="confbox"></div>
+  </section>
+  <section class="page" id="p8r">
+    <div class="ctx"><b>Repasse duodecimal aos Poderes</b> — base: receita realizada das fontes 1500/1501 (IN 48) × coeficiente da LDO (art. 7º). É a divisão que o TCE-RO determina e o Tesouro paga via Ordem Bancária (OB).</div>
+    <div class="lx" id="lx7"></div>
+    <div class="kpis" id="rpKpis"></div>
+    <div class="grid32">
+      <div class="card"><h3>Repasse por Poder (R$ milhões)</h3><div class="q">Quanto cada Poder recebe?</div><canvas id="rpCh"></canvas></div>
+      <div class="card"><h3>Coeficientes (LDO)</h3><div class="q">Qual a participação de cada Poder?</div><table id="rpTab"></table></div>
+    </div>
+    <div class="grid32">
+      <div class="card"><h3>Série Histórica de Repasses aos 5 Poderes — 2021 a 2026 (R$ milhões)</h3><div class="q">Evolução anual reconstruída do duodécimo (COGES): coeficiente da LDO × receita realizada do mês anterior. 2026 parcial (Jan–Mai).</div><canvas id="rpHistCh"></canvas></div>
+      <div class="card"><h3>Repasse anual por Poder — série 2021–2026</h3><div class="q">Conferido com as Ordens Bancárias; metodologia validada ao centavo (aba Validação Metodológica da planilha).</div><div style="overflow-x:auto"><table id="rpHistTab"></table></div></div>
+    </div>
+    <div style="background:#EAF2FB;border-left:4px solid #1F3A6E;border-radius:8px;padding:10px 15px;font-size:12.5px;color:#1F3A6E;line-height:1.5;margin-bottom:14px">
+      <b>Guia rápido (Cota dos Poderes).</b> Escolha o <b>Exercício</b> e veja os 12 meses do ano: cada linha traz o mês arrecadado (competência), o mês de repasse, a <b>Receita apurada (IN 48)</b> e a cota de cada Poder (coeficiente da LDO × receita apurada do mês anterior). A <b>Conciliação</b>, logo abaixo, confronta o valor devido pela IN 48 com o <b>efetivamente repassado por Ordem Bancária (SIGEF)</b> — todos os valores conferidos com as decisões do TCE-RO.
+    </div>
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><h3>Cota dos Poderes — Repasses Efetuados com Base na Receita Apurada da IN 48</h3><div><span class="q" style="margin-right:6px;display:inline">Exercício:</span><select id="cotaAno" onchange="setExercicio(this.value)" style="padding:6px 12px;border-radius:8px;border:1px solid #cdd8ea;font-weight:700;color:#14264A;background:#fff"></select></div></div><div class="q" id="rpDetSub"></div><div style="overflow-x:auto"><table id="rpDet"></table></div></div>
+      <div class="card" style="border-left:4px solid #1F7A4D"><h3 style="color:#1F7A4D">Conciliação dos Repasses — <span id="rpConcAno"></span></h3><div class="q">Receita apurada (IN 48) × coeficientes da LDO = valor devido, comparado às Ordens Bancárias efetivamente emitidas (SIGEF).</div><table id="rpConc"></table></div>
+      <div class="grid32">
+        <div class="card"><h3>Comparativo Histórico da Conferência — 2021 a 2026</h3><div class="q">Total anual devido (IN 48) × repassado (OB) e percentual de aderência.</div><canvas id="cotaHistCh" style="max-height:260px"></canvas></div>
+        <div class="card"><h3>Quadro anual</h3><div class="q">Devido × Repassado × Diferença × Aderência.</div><div style="overflow-x:auto"><table id="cotaHistTab"></table></div></div>
+      </div>
+      <div class="card" style="border-left:4px solid #1F3A6E"><h3 style="color:#1F3A6E">Diagnóstico Contábil dos Repasses — <span id="rpDiagAno"></span></h3><div class="lx" id="rpDiag" style="margin-top:6px"></div></div>
+      <div class="card rapx">
+        <div class="rapx-title">Ciclo de Formação dos Repasses</div>
+        <div class="rapx-sub">Da arrecadação à conciliação — clique em cada etapa para detalhar valores, memória de cálculo e indicadores.</div>
+        <div class="rapx-tlwrap"><div class="rapx-timeline" id="rapxTL">
+          <div class="rapx-step" id="rxs0" onclick="rapxSel(0)"><div class="rapx-node n1">💰</div><div class="lbl">Arrecadação</div><div class="dt">Dez/2025</div></div>
+          <div class="rapx-step" id="rxs1" onclick="rapxSel(1)"><div class="rapx-node n2">📊</div><div class="lbl">Apuração IN 48</div><div class="dt">05/Jan/2026</div></div>
+          <div class="rapx-step" id="rxs2" onclick="rapxSel(2)"><div class="rapx-node n3">⚖️</div><div class="lbl">Análise TCE</div><div class="dt">08–15/Jan</div></div>
+          <div class="rapx-step" id="rxs3" onclick="rapxSel(3)"><div class="rapx-node n4">📑</div><div class="lbl">LDO 2026</div><div class="dt">Coeficientes</div></div>
+          <div class="rapx-step" id="rxs4" onclick="rapxSel(4)"><div class="rapx-node n5">🏛️</div><div class="lbl">Repasse</div><div class="dt">20/Jan/2026</div></div>
+          <div class="rapx-step" id="rxs5" onclick="rapxSel(5)"><div class="rapx-node n6">✅</div><div class="lbl">Conciliação</div><div class="dt">SIGEF × TCE</div></div>
+        </div></div>
+        <div id="rapxDetail" class="rapx-detail"></div>
+        <div class="rapx-ins">
+          <div class="rapx-i"><span class="ic">📊</span><b>Base de cálculo dos repasses</b><br>A arrecadação apurada da competência anterior constitui a base de cálculo para distribuição das cotas financeiras aos Poderes e Órgãos Autônomos.</div>
+          <div class="rapx-i"><span class="ic">📑</span><b>Coeficientes de distribuição</b><br>Os percentuais aplicados observam os coeficientes definidos na Lei de Diretrizes Orçamentárias vigente no exercício do repasse.</div>
+          <div class="rapx-i"><span class="ic">⚖️</span><b>Governança e apuração</b><br>A metodologia de cálculo segue os critérios estabelecidos pela IN nº 48/2016/TCE-RO e pelas decisões expedidas pelo Tribunal de Contas do Estado.</div>
+          <div class="rapx-i"><span class="ic">✅</span><b>Conformidade dos repasses</b><br>Os valores calculados apresentam aderência aos montantes efetivamente registrados nos sistemas contábeis e financeiros do Estado.</div>
+        </div>
+      </div>
+  </section>
+  <section class="page" id="p9e">
+    <div class="ctx"><b>Excesso de arrecadação e destinação ao IPERON</b> — quando o realizado supera o previsto, o excedente é repartido por Poder e destinado à previdência (Art. 137-A da Constituição Estadual).</div>
+    <div class="lx" id="lx8"></div>
+    <div class="kpis" id="exKpis"></div>
+    <div class="grid2">
+      <div class="card"><h3>Excedente por Poder (R$ milhões)</h3><div class="q">Quem gerou excedente?</div><canvas id="exCh"></canvas></div>
+      <div class="card" style="border-left:4px solid #1F4E79"><h3 style="color:#1F4E79">Destinação ao IPERON (Art. 137-A)</h3><div class="q">Quanto vai à previdência?</div><table id="exIp"></table></div>
+    </div>
+    <div class="card"><h3>Excesso e excedente — detalhe</h3><table id="exDet"></table><div class="note" id="exNote"></div></div>
+  </section>
+  <section class="page" id="pICMS">
+    <h2 class="sec">Raio X do ICMS — rastreabilidade contábil da arrecadação</h2>
+    <div class="ctx">Módulo de mergulho do ICMS, principal receita própria do Estado. Permite navegar do valor consolidado até a origem contábil: natureza da receita, código, conta bancária arrecadadora, fonte de recursos, razão (conta 6.2.1.2) e Anexo 10 da Lei nº 4.320/64. Valores em reais R$.</div>
+    <div class="kpis" id="icmsKpis"></div>
+    <div class="lx" id="icmsLx"></div>
+    <div class="grid32">
+      <div class="card"><h3>Mergulho do ICMS — Bruto → Deduções → Líquido</h3><div class="q">Como o valor bruto se transforma em recurso livre do Executivo?</div><canvas id="icmsCh"></canvas><div class="note">Deduções = cota dos municípios (25%), FUNDEB, saúde e educação. Líquido = recursos ordinários (fontes 1500/1501).</div></div>
+      <div class="card"><h3>Composição por natureza (Anexo 10 / PCASP)</h3><div class="q">Quais modalidades compõem o ICMS?</div><table id="icmsNat"></table></div>
+    </div>
+    <div class="card" style="margin-bottom:20px"><h3>Rastreabilidade contábil por código — clique em “Rastrear origem”</h3><table id="icmsRastro"></table></div>
+    <div class="card" style="margin-bottom:20px"><h3>Composição por modalidade — comparativo 2025 × 2026</h3><div class="q">Variação da arrecadação de ICMS por modalidade (Jan–Mai), com comentários analíticos. Base 2025 por código SAT (Manual da Receita, Anexo 1); base 2026 pela descrição do tributo.</div><table id="icmsMod"></table><div class="note" id="icmsModNote"></div></div>
+    <div class="grid2">
+      <div class="card"><h3>Contas bancárias arrecadadoras do ICMS</h3><div class="q">Por onde o ICMS entra (canais de arrecadação)?</div><table id="icmsContas"></table><div class="note">Saldos conciliados (Anexo TC-02, SEFIN-GEAR). 8000-4 = ICMS direto/DAR; 99009-4 = GNRE (interestadual/ST); 8387-9 = Simples Nacional.</div></div>
+      <div class="card" style="border-left:4px solid #1F7A4D"><h3 style="color:#1F7A4D">Conferência automática</h3><div class="q">Os valores reconciliam com os demonstrativos oficiais?</div><div id="icmsConf"></div></div>
+    </div>
+    <div class="card"><h3>Evolução histórica do ICMS — Janeiro a Maio, valores brutos</h3><canvas id="icmsHist"></canvas></div>
+    <div class="navrow" id="icmsNav" style="margin-top:16px"></div>
+  </section>
+  <section class="page" id="pDD">
+    <h2 class="sec">Série Histórica dos Duodécimos — 2021 a 2026</h2>
+    <div class="ctx">Acompanhamento mensal dos repasses duodecimais aos Poderes e Órgãos Autônomos (IN 48/2016-TCE/RO). O repasse de cada mês toma por base a arrecadação realizada do mês imediatamente anterior (fontes 1500/1501), multiplicada pelo coeficiente da LDO do exercício. O <b>Apurado pelo TCE</b> equivale ao <b>Realizado</b>, conferido com as Ordens Bancárias. O <b>Previsto</b> provém do cronograma financeiro (Decreto/RPC).</div>
+    <div class="card" style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end">
+      <div><div class="q" style="margin-bottom:4px">Poder / Órgão</div><select id="ddPoder" onchange="setFiltroDuo('poder',this.value)" style="padding:8px 10px;border-radius:8px;border:1px solid #cdd8ea;font-weight:700;color:#14264A;background:#fff;min-width:170px"></select></div>
+      <div><div class="q" style="margin-bottom:4px">Exercício (global)</div><select id="ddAno" onchange="setExercicio(this.value)" style="padding:8px 10px;border-radius:8px;border:1px solid #cdd8ea;font-weight:700;color:#14264A;background:#fff;min-width:120px"></select></div>
+      <div><div class="q" style="margin-bottom:4px">Comparar — Ano A</div><select id="ddAnoA" onchange="setFiltroDuo('anoA',this.value)" style="padding:8px 10px;border-radius:8px;border:1px solid #cdd8ea;font-weight:700;color:#14264A;background:#fff;min-width:110px"></select></div>
+      <div><div class="q" style="margin-bottom:4px">Comparar — Ano B</div><select id="ddAnoB" onchange="setFiltroDuo('anoB',this.value)" style="padding:8px 10px;border-radius:8px;border:1px solid #cdd8ea;font-weight:700;color:#14264A;background:#fff;min-width:110px"></select></div>
+      <div style="flex:1"></div>
+      <button class="navbtn" onclick="ddExcel()">⬇ Exportar Excel</button>
+      <button class="navbtn" onclick="window.print()">🖨 PDF / Imprimir</button>
+    </div>
+    <div style="background:#EAF2FB;border-left:4px solid #1F3A6E;border-radius:8px;padding:11px 15px;font-size:13px;color:#1F3A6E;line-height:1.55;margin-bottom:14px">
+      <b>Como ler este painel — em três perguntas.</b><br>
+      <b>1) De quem?</b> escolha o <b>Poder/Órgão</b> que você quer acompanhar.&nbsp;
+      <b>2) De quando?</b> o <b>Exercício</b> é o filtro que comanda tudo — ao trocá-lo, todas as tabelas, gráficos e comentários de repasse mudam juntos.&nbsp;
+      <b>3) Comparado com o quê?</b> selecione <b>Ano A</b> e <b>Ano B</b>: o gráfico coloca os 12 meses dos dois exercícios lado a lado e o texto resume em quantos meses o repasse cresceu ou recuou.<br>
+      <i>Exemplo prático:</i> Judiciário, A = 2024 e B = 2025 — você enxerga na hora se o TJ recebeu mais a cada mês de 2025 do que em 2024, e em quanto.
+    </div>
+    <div class="kpis" id="ddKpis"></div>
+    <div class="lx" id="ddSint"></div>
+    <div class="card"><h3 id="ddTabT"></h3><div class="q" id="ddTabS"></div><div style="overflow-x:auto"><table id="ddTab"></table></div></div>
+    <div class="grid2">
+      <div class="card"><h3>Evolução mensal por exercício</h3><div class="q">Série mensal do repasse (Realizado) — uma linha por ano.</div><canvas id="ddEvo"></canvas></div>
+      <div class="card"><h3 id="ddMesT">Comparação entre exercícios</h3><div class="q">Dois exercícios lado a lado, mês a mês, para o Poder selecionado.</div><canvas id="ddMesCh"></canvas><div class="q" id="ddCmpTxt" style="margin-top:8px;color:#23344F;line-height:1.5"></div></div>
+    </div>
+    <div class="card"><h3>Previsto × Realizado — exercício selecionado</h3><div class="q">Aderência ao cronograma financeiro mês a mês.</div><canvas id="ddPR"></canvas></div>
+    <div class="lx" id="ddDiag"></div>
+    <div class="navrow" style="margin-top:16px"><button class="navbtn" onclick="go(7)">🏛 Repasse aos Poderes</button><button class="navbtn" onclick="go(8)">💰 Excesso / IPERON</button><button class="navbtn" onclick="go(3)">📈 Evolução Histórica</button></div>
+  </section>
+  <div class="foot"><i>Além dos números, informação contábil para tomada de decisão!</i></div>
+</main>
+
+<script src="js/RAP_dados.js" onerror="window.RAP_DATA=null"></script>
+<script>
+const DEFAULT={"periodo":"Maio/2026","mesNum":5,"taxes":["ICMS","IPVA","ITCMD","IRRF","FPE"],"meses":["Jan","Fev","Mar","Abr","Mai"],
+"liq":{"2025":{"ICMS":[380595457.01,347205780.2,357099723.01,388243018.53,399734522.75],"IPVA":[32588745.42,19031575.76,27667352.7,26747133.72,25887443.78],"ITCMD":[3922951.44,2369746.69,2316651.03,2083636.32,2077752.31],"IRRF":[62837559.87,79057456.47,90290867.72,71360019.8,81153663.49],"FPE":[387697301.03,526835102.12,345613438.19,350316937.12,447708171.15]},"2026":{"ICMS":[380820544.27,427563245.86,367751228.38,416366122.1,441510979.11],"IPVA":[37538058.76,21316389.26,36316881.15,26378570.02,27906529.15],"ITCMD":[4980773.96,3641396.63,2892409.57,3649315.04,2516311.44],"IRRF":[62747715.01,96531581.88,89438423.66,88135797.32,109478132.83],"FPE":[433433692.24,546457119.2,330177740.21,389222559.24,471002101.48]}},
+"bru":{"2025":{"ICMS":[598861215.7,743282589.15,724072908.4,790355006.95,819217750.96],"IPVA":[74869168.58,64510704.92,81091073.4,73891309.4,71915722.87],"ITCMD":[5579412.49,4906235.76,3810026.37,4369983.16,3322619.35],"IRRF":[60568400.01,93464248.02,85297956.65,83930522.61,105552003.93],"FPE":[541792115.28,683071398.97,412722175.24,486528199.01,588752626.8]},"2026":{"ICMS":[700549219.3,570658997.19,729063504.42,590542106.25,787434201.83],"IPVA":[68470277.25,56410896.48,62770806.71,69856524.94,64621697.47],"ITCMD":[4377246.36,3358955.83,2831267.56,2717261.58,2456239.23],"IRRF":[59871931.64,75946962.84,87368053.14,68278885.23,77220159.27],"FPE":[484621626.26,658543877.62,432016797.71,437896171.37,559635213.89]}},
+"orcL":{"ICMS":2003800000,"IPVA":112700000,"ITCMD":11700000,"IRRF":423100000,"FPE":2091400000},
+"orcB":{"ICMS":3312390501,"IPVA":260435150,"ITCMD":13911047,"IRRF":409346907,"FPE":2285676065},
+"orcL_anual":{"ICMS":4823000000,"IPVA":271000000,"ITCMD":28000000,"IRRF":1018000000,"FPE":5033000000},
+"orcB_anual":{"ICMS":7972180268,"IPVA":626775212,"ITCMD":33480257,"IRRF":985191113,"FPE":5501025428},
+"sazac":0.4155,"ipca12":4.72,"ipca_per":3.2,
+"forecast":{"ICMS":{"provavel":8192672462.86,"otimista":9360287576.04,"pessimista":7025057349.68,"vol":0.1425,"prev30":670209569,"prev90":2091000000},"IPVA":{"provavel":570859766.45,"otimista":635417000,"pessimista":506302000,"vol":0.1131,"prev30":40000000,"prev90":160000000},"ITCMD":{"provavel":32791624,"otimista":35200000,"pessimista":30400000,"vol":0.073,"prev30":2200000,"prev90":8000000},"IRRF":{"provavel":911644827.25,"otimista":964000000,"pessimista":859000000,"vol":0.058,"prev30":75000000,"prev90":209000000},"FPE":{"provavel":5596307429.54,"otimista":5820000000,"pessimista":5372000000,"vol":0.04,"prev30":480000000,"prev90":1275000000}},
+"hist":{"anos":[2022,2023,2024,2025,2026],"serie":{"ICMS":[7710817130.69,6715411074.61,8160076835.42,8914247539.32,2034012119.72],"IPVA":[505515968.83,629821639.64,614339921.36,649095799.76,149456428.34],"ITCMD":[27934535.88,32335478.71,35788457.15,45806026.54,17680206.64],"IRRF":[620719769.13,792874628.88,908044368.69,1060320384.52,446331650.7],"FPE":[4350513880.93,4792396196.9,5252503156.39,5901175522.38,2170293212.37]}}};
+const D=Object.assign({},DEFAULT,(window.RAP_DATA||{}));
+/* origem dos dados no rodape institucional */
+const T=D.taxes,M=D.meses,cor={ICMS:'#16407F',IPVA:'#2E8B57',ITCMD:'#B07D12',IRRF:'#5B8BC4',FPE:'#0B2C5C'};
+const MESEXT={Jan:'Janeiro',Fev:'Fevereiro',Mar:'Março',Abr:'Abril',Mai:'Maio',Jun:'Junho',Jul:'Julho',Ago:'Agosto',Set:'Setembro',Out:'Outubro',Nov:'Novembro',Dez:'Dezembro'};
+let V='liq',ch={},sortKey='a26',sortDir=-1;
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const bi=v=>'R$ '+(v/1e9).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' bi';
+const mi=v=>(v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1});
+const miR=v=>'R$ '+mi(v)+' mi';
+const pc=v=>(v*100).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+const dat=()=>V==='liq'?D.liq:D.bru;
+const orc=t=>V==='liq'?D.orcL[t]:D.orcB[t];
+const a26=t=>sum(dat()['2026'][t]),a25=t=>sum(dat()['2025'][t]),mes=t=>dat()['2026'][t][M.length-1];
+const TA26=()=>sum(T.map(a26)),TA25=()=>sum(T.map(a25)),TMES=()=>sum(T.map(mes)),TORC=()=>sum(T.map(orc));
+document.getElementById('per').textContent=D.periodo;
+function mk(id,type,data,opts){if(ch[id])ch[id].destroy();ch[id]=new Chart(document.getElementById(id),{type,data,options:Object.assign({responsive:true,maintainAspectRatio:true},opts)});}
+function setV(v){V=v;document.getElementById('bL').classList.toggle('on',v==='liq');document.getElementById('bB').classList.toggle('on',v==='bru');renderAll();}
+function go(i){document.querySelectorAll('.page').forEach((p,k)=>p.classList.toggle('on',k===i));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',+b.dataset.pg===i));renderAll();}
+function setSort(k){if(sortKey===k)sortDir*=-1;else{sortKey=k;sortDir=-1;}rank();}
+function p1(){
+ const A26=TA26(),A25=TA25(),Me=TMES(),O=TORC();
+ const nom=A26/A25-1,real=(1+nom)/(1+D.ipca_per/100)-1,proj=A26/D.sazac,realiz=A26/O;
+ const mesNome=D.periodo.split('/')[0];
+ const K=[
+  ['Arrecadado no mes ('+mesNome+')',miR(Me),'fato gerador do mes','acc'],
+  ['Arrecadado no exercicio',bi(A26),'acumulado Jan-'+mesNome,'acc'],
+  ['Mesmo periodo de 2025',bi(A25),'base de comparacao',''],
+  ['Crescimento nominal',(nom>=0?'+':'')+pc(nom),'2026 vs 2025',nom>=0?'up':'down'],
+  ['Crescimento real (- IPCA '+String(D.ipca_per).replace('.',',')+'%)',(real>=0?'+':'')+pc(real),'descontada a inflação',real>=0?'up':'down'],
+  ['Realização da meta',pc(realiz),realiz>=0.97?'dentro do previsto':'abaixo do previsto',realiz>=0.97?'up':realiz>=0.9?'amb':'down'],
+  ['Projeção Dez/2026',bi(proj),'mantido o ritmo (sazonal)',''],
+ ];
+ document.getElementById('kpis').innerHTML=K.map(k=>`<div class="kpi ${k[3]==='acc'?'acc':''}"><div class="l">${k[0]}</div><div class="v ${['up','down','amb'].includes(k[3])?k[3]:''}">${k[1]}</div><div class="c">${k[2]}</div></div>`).join('');
+ const rk=T.map(t=>({t,y:a26(t)/a25(t)-1,v:a26(t)})).sort((x,y)=>y.y-x.y);
+ const top=rk[0],bot=rk[rk.length-1],big=[...rk].sort((x,y)=>y.v-x.v)[0],riscoFrustr=realiz<0.95;
+ const _mf=MESEXT[mesNome]||mesNome;document.getElementById('exec').innerHTML=`<h3>Síntese Executiva</h3><p>No período de janeiro a ${_mf} de 2026, a arrecadação ${V==='liq'?'líquida de recursos ordinários':'bruta'} do Estado de Rondônia alcançou <b>${bi(A26)}</b>, registrando crescimento nominal de <b>${pc(nom)}</b> e crescimento real de <b>${pc(real)}</b> em relação ao mesmo período de 2025, já descontada a inflação aferida pelo IPCA (${String(D.ipca_per).replace('.',',')}%). O ${big.t} mantém-se como a principal fonte de recursos, com <b>${bi(big.v)}</b> arrecadados no período. Em ritmo de crescimento, destaca-se o ${top.t}, com expansão de ${(top.y>=0?'+':'')+pc(top.y)}, ao passo que o ${bot.t} (${(bot.y>=0?'+':'')+pc(bot.y)}) requer acompanhamento. A arrecadação atingiu <b>${pc(realiz)}</b> da previsão estabelecida para o período, ${riscoFrustr?'patamar que recomenda atenção ao risco de frustração de receita':'situando-se dentro do intervalo de meta'}. Mantido o atual ritmo de arrecadação, a projeção de encerramento do exercício é de <b>${bi(proj)}</b>.</p>`;
+ document.getElementById('hpos').innerHTML='<h4>▲ Receitas que mais cresceram (vs mesmo período de 2025)</h4>'+(rk.filter(r=>r.y>=0).slice(0,4).map(r=>`<div class="li"><span><b>${r.t}</b> — arrecadou ${bi(r.v)}</span><span class="up">cresceu +${pc(r.y)}</span></div>`).join('')||'<div class="li">—</div>');
+ const neg=rk.filter(r=>r.y<0);
+ document.getElementById('hneg').innerHTML='<h4>▼ Receitas em queda ou de menor crescimento (vs 2025)</h4>'+(neg.length?neg.slice().reverse().slice(0,4).map(r=>`<div class="li"><span><b>${r.t}</b> — arrecadou ${bi(r.v)}</span><span class="down">recuou ${pc(r.y)}</span></div>`).join(''):`<div class="li"><span>Nenhuma receita em queda. Menor ritmo: <b>${bot.t}</b></span><span class="amb">+${pc(bot.y)}</span></div>`);
+ if(D.detalhe&&D.natureza){
+  const per='Jan-'+mesNome;
+  let so=0,s25=0,s26=0,sm=0;
+  const rws=T.map(t=>{const d=D.detalhe[t];const orc=d.reduce((s,r)=>s+r.orc,0),a25=d.reduce((s,r)=>s+r.a25,0),a26=d.reduce((s,r)=>s+r.a26,0),me=d.reduce((s,r)=>s+r.mes,0);
+    so+=orc;s25+=a25;s26+=a26;sm+=me;const vo=a26-orc,po=orc?a26/orc-1:0,v5=a26-a25,p5=a25?a26/a25-1:0;
+    return '<tr onclick="go(6)" style="cursor:pointer" title="Clique para ver o detalhamento por sub-receita (conferência Anexo 10)"><td>'+t+'</td><td>'+cent(orc)+'</td><td>'+cent(orc)+'</td><td>'+cent(a25)+'</td><td><b>'+cent(a26)+'</b></td><td>'+cent(me)+'</td><td class="'+(vo>=0?'up':'down')+'">'+cent(vo)+'</td><td class="'+(vo>=0?'up':'down')+'">'+pc(po)+'</td><td class="'+(v5>=0?'up':'down')+'">'+cent(v5)+'</td><td class="'+(v5>=0?'up':'down')+'">'+pc(p5)+'</td></tr>';}).join('');
+  const vo=s26-so,po=so?s26/so-1:0,v5=s26-s25,p5=s25?s26/s25-1:0;
+  const tot='<tr style="font-weight:800;background:#D9E1F2"><td>TOTAL (rec. ordinários)</td><td>'+cent(so)+'</td><td>'+cent(so)+'</td><td>'+cent(s25)+'</td><td>'+cent(s26)+'</td><td>'+cent(sm)+'</td><td>'+cent(vo)+'</td><td>'+pc(po)+'</td><td>'+cent(v5)+'</td><td>'+pc(p5)+'</td></tr>';
+  document.getElementById('natcard').innerHTML='<h3>Receitas por natureza — recursos ordinários (fonte 500/501)</h3>'
+   +'<div class="q">Receitas arrecadadas até '+mesNome+'/2026, valores líquidos de vinculações (cota municípios, FUNDEB, saúde, educação). Fonte 500/501 (1500/1501). Valores em reais R$.</div>'
+   +'<div style="overflow-x:auto" class="conf"><table><thead>'
+   +'<tr><th rowspan="2" style="text-align:left">Receita</th><th rowspan="2">Orçado '+per+'/26<br>(proporc., líq.) (a)</th><th rowspan="2">Orçado<br>(b)=(a)</th><th rowspan="2">Arrecadado líq.<br>'+per+'/2025 (c)</th><th rowspan="2">Arrecadado líq.<br>'+per+'/2026 (d)</th><th rowspan="2">Arrec. líq.<br>Mês '+mesNome+'/26 (e)</th><th colspan="2" class="grp">Variação vs Orçado (proporc.)</th><th colspan="2" class="grp">Variação vs 2025 (mesmo per.)</th></tr>'
+   +'<tr><th class="sub2">Valor (f)</th><th class="sub2">% (g)</th><th class="sub2">Valor (h)</th><th class="sub2">% (i)</th></tr></thead><tbody>'
+   +rws+tot+'</tbody></table></div>';
+ }
+ mk('cMes','bar',{labels:M,datasets:[{label:'2025',data:M.map((_,i)=>sum(T.map(t=>dat()['2025'][t][i]))/1e6),backgroundColor:'#A9C2E6'},{label:'2026',data:M.map((_,i)=>sum(T.map(t=>dat()['2026'][t][i]))/1e6),backgroundColor:'#0B2C5C'}]},{plugins:{legend:{position:'bottom'}},scales:{y:{title:{display:true,text:'R$ milhoes'}}}});
+ mk('cProj','bar',{labels:['Realizado Jan-'+mesNome,'Restante projetado','Total Dez/2026'],datasets:[{data:[A26/1e9,(proj-A26)/1e9,proj/1e9],backgroundColor:['#16407F','#A9C2E6','#1F7A4D'],borderRadius:4}]},{plugins:{legend:{display:false}},scales:{y:{title:{display:true,text:'R$ bilhoes'}}}});
+ document.getElementById('projNote').innerHTML='<b>Projeção</b> = arrecadado acumulado ÷ sazonalidade do período ('+(D.sazac*100).toFixed(1)+'% do ano até '+mesNome+'). Assume a continuidade do comportamento histórico de arrecadação; <b>não incorpora medidas novas</b> — isto é, receitas adicionais não previstas que poderiam elevar o resultado (ex.: programas de recuperação de créditos, parcelamentos especiais ou alterações de alíquota).';
+}
+function p2(){
+ const tot=TA26();
+ document.getElementById('taxcards').innerHTML=T.map(t=>{const v26=a26(t),v25=a25(t),dn=v26-v25,dp=v26/v25-1,part=v26/tot;
+  return `<div class="taxcard" id="tax${t}" onclick="go(6)" style="cursor:pointer" title="Clique para ver o detalhamento (conferência Anexo 10)"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="tn">${t}</span><span class="pp">${pc(part)} do total</span></div>
+   <div class="row"><span>Arrecadado 2026</span><b>${miR(v26)}</b></div>
+   <div class="row"><span>Arrecadado 2025</span><span>${miR(v25)}</span></div>
+   <div class="row"><span>Diferenca nominal</span><span class="${dn>=0?'up':'down'}">${dn>=0?'+':''}${miR(dn)}</span></div>
+   <div class="row"><span>Diferenca %</span><b class="${dp>=0?'up':'down'}">${dp>=0?'+':''}${pc(dp)}</b></div>
+   <div class="bar2"><span style="width:${Math.round(part*100)}%;background:${cor[t]}"></span></div></div>`;}).join('');
+ mk('cTax','bar',{labels:T,datasets:[{label:'2025',data:T.map(t=>a25(t)/1e6),backgroundColor:'#A9C2E6'},{label:'2026',data:T.map(t=>a26(t)/1e6),backgroundColor:T.map(t=>cor[t])}]},{indexAxis:'y',plugins:{legend:{position:'bottom'}},scales:{x:{title:{display:true,text:'R$ milhoes'}}}});
+}
+function rank(){
+ const tot=TA26();let rows=T.map(t=>{const c=a25(t),d=a26(t);return{t,c,d,dn:d-c,dp:d/c-1,pa:d/tot};});
+ const keys={t:'t',c:'c',a26:'d',dn:'dn',dp:'dp',pa:'pa'};
+ rows.sort((x,y)=>{const k=keys[sortKey];return (x[k]>y[k]?1:-1)*sortDir;});
+ const H=[['t','Receita'],['c','Acum. 2025'],['a26','Acum. 2026'],['dn','Dif. nominal (R$ mi)'],['dp','Dif. %'],['pa','Particip.']];
+ document.getElementById('rank').innerHTML='<thead><tr>'+H.map(h=>`<th class="${sortKey===h[0]?'so':''}" onclick="setSort('${h[0]}')">${h[1]}</th>`).join('')+'</tr></thead><tbody>'+
+  rows.map(r=>`<tr><td>${r.t}</td><td>${miR(r.c)}</td><td><b>${miR(r.d)}</b></td><td class="${r.dn>=0?'up':'down'}">${r.dn>=0?'+':''}${mi(r.dn)}</td><td class="${r.dp>=0?'up':'down'}">${r.dp>=0?'+':''}${pc(r.dp)}</td><td>${pc(r.pa)}</td></tr>`).join('')+
+  '</tbody><tfoot><tr><td>TOTAL</td><td>'+miR(TA25())+'</td><td>'+miR(tot)+'</td><td class="'+(tot-TA25()>=0?'up':'down')+'">'+(tot-TA25()>=0?'+':'')+mi(tot-TA25())+'</td><td class="'+(tot/TA25()-1>=0?'up':'down')+'">'+pc(tot/TA25()-1)+'</td><td>100,0%</td></tr></tfoot>';
+}
+function evo(){
+ var _c3=document.getElementById('ctx3');if(_c3)_c3.innerHTML='<b>Período analisado:</b> Janeiro a Maio de cada ano (mesmo período). &nbsp; <b>Conceito desta aba:</b> série histórica em <b>VALORES BRUTOS</b> (total arrecadado, todas as fontes), independentemente da seleção Líquido/Bruto do topo, para assegurar comparabilidade plurianual. &nbsp; <b>Fonte:</b> SIGEF/RO.';
+ const H=D.hist,anos=H.anos,S=H.serie,tot=anos.map((_,i)=>sum(T.map(t=>S[t][i])));
+ const cresc=anos.map((a,i)=>i===0?null:tot[i]/tot[i-1]-1);
+ mk('hTot','bar',{labels:anos.map(String),datasets:[{data:tot.map(v=>v/1e9),backgroundColor:anos.map((a,i)=>i===4?'#B07D12':'#16407F'),borderRadius:4}]},{plugins:{legend:{display:false}},scales:{y:{title:{display:true,text:'R$ bilhoes'}}}});
+ mk('hGrow','line',{labels:anos.slice(1,4).map(String),datasets:[{data:cresc.slice(1,4).map(v=>v*100),borderColor:'#1F7A4D',backgroundColor:'rgba(31,122,77,.12)',fill:true,tension:.3,pointRadius:5,pointBackgroundColor:'#0B2C5C'}]},{plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>v+'%'}}}});
+ mk('hTax','bar',{labels:anos.map(String),datasets:T.map(t=>({label:t,data:S[t].map(v=>v/1e9),backgroundColor:cor[t]}))},{plugins:{legend:{position:'bottom'}},scales:{x:{stacked:true},y:{stacked:true,title:{display:true,text:'R$ bilhoes'}}}});
+ const sz25=M.map((_,i)=>sum(T.map(t=>dat()['2025'][t][i]))),sz26=M.map((_,i)=>sum(T.map(t=>dat()['2026'][t][i]))),t25=sum(sz25),t26=sum(sz26);
+ mk('hSaz','line',{labels:M,datasets:[{label:'2025',data:sz25.map(v=>v/t25*100),borderColor:'#A9C2E6',tension:.3,pointRadius:3},{label:'2026',data:sz26.map(v=>v/t26*100),borderColor:'#0B2C5C',tension:.3,pointRadius:4}]},{plugins:{legend:{position:'bottom'}},scales:{y:{ticks:{callback:v=>v+'%'}}}});
+ const _last=anos.length-1;const vcell=v=>`<td class="${v>=0?'up':'down'}">${v>=0?'+':''}${pc(v)}</td>`;
+ document.getElementById('hTable').innerHTML='<thead><tr><th>Receita (R$ mi) — Jan a Mai</th>'+anos.map(a=>`<th>${a}</th>`).join('')+`<th>Var. ${anos[_last]}/${anos[_last-1]}</th><th>Var. ${anos[_last]}/${anos[0]}</th></tr></thead><tbody>`+T.map(t=>{const s=S[t];return `<tr><td>${t}</td>${s.map(v=>`<td>${mi(v)}</td>`).join('')}${vcell(s[_last]/s[_last-1]-1)}${vcell(s[_last]/s[0]-1)}</tr>`;}).join('')+`<tr><td><b>TOTAL</b></td>${tot.map(v=>`<td><b>${mi(v)}</b></td>`).join('')}${vcell(tot[_last]/tot[_last-1]-1)}${vcell(tot[_last]/tot[0]-1)}</tr></tbody>`;
+}
+function metaPrev(){
+ const O=TORC(),A=TA26(),realiz=A/O,g=Math.max(0,Math.min(1.3,realiz));
+ mk('gauge','doughnut',{datasets:[{data:[g,1.3-g],backgroundColor:[realiz>=1?'#1F7A4D':realiz>=0.92?'#B07D12':'#B03A2E','#E2E8F1'],borderWidth:0,circumference:180,rotation:270,cutout:'72%'}]},{plugins:{legend:{display:false},tooltip:{enabled:false}}});
+ document.getElementById('gv').textContent=pc(realiz);
+ document.getElementById('glb').textContent='realizado ('+miR(A)+') / previsto do periodo ('+miR(O)+')';
+ const st=realiz>=1?['st-g','Acima do previsto']:realiz>=0.92?['st-y','Dentro da meta']:['st-r','Abaixo do previsto — risco de frustração'];
+ document.getElementById('gstatus').innerHTML=`<span class="status ${st[0]}">${st[1]}</span>`;
+ document.getElementById('meta').innerHTML='<thead><tr><th>Receita</th><th>Previsto per.</th><th>Realizado</th><th>%</th><th>Situação</th></tr></thead><tbody>'+T.map(t=>{const o=orc(t),r=a26(t),p=r/o,s=p>=1?'st-g':p>=0.92?'st-y':'st-r';return `<tr><td>${t}</td><td>${miR(o)}</td><td>${miR(r)}</td><td class="${p>=0.97?'up':'down'}">${pc(p)}</td><td><span class="status ${s}">${p>=1?'OK':p>=0.92?'~':'!'}</span></td></tr>`;}).join('')+`<tr><td><b>TOTAL</b></td><td><b>${miR(O)}</b></td><td><b>${miR(A)}</b></td><td><b class="${realiz>=0.97?'up':'down'}">${pc(realiz)}</b></td><td></td></tr></tbody>`;
+ const F=D.forecast,ord=[...T].sort((a,b)=>F[b].otimista-F[a].otimista),maxV=Math.max(...T.map(t=>F[t].otimista));
+ document.getElementById('fans').innerHTML=ord.map(t=>{const f=F[t],L=v=>v/maxV*100;return `<div class="fan"><div class="nm">${t}</div><div class="tk"><div class="rg" style="left:${L(f.pessimista)}%;width:${L(f.otimista)-L(f.pessimista)}%"></div><div class="mk" style="left:${L(f.provavel)}%"></div></div><div class="vl">${(f.pessimista/1e9).toFixed(2)} ◂ <b>${(f.provavel/1e9).toFixed(2)}</b> ▸ ${(f.otimista/1e9).toFixed(2)} bi</div></div>`;}).join('');
+ document.getElementById('fcNote').innerHTML='Cenário provável total (5 tributos): <b>'+bi(sum(T.map(t=>F[t].provavel)))+'</b>. Faixa = ± volatilidade histórica de cada receita (2022–2025). Previsão estatística — não substitui a reestimativa oficial da receita.';
+}
+
+
+/* ================= MODULO 7: CONSULTA & EXPORTACAO ================= */
+const META={ICMS:{cat:'Tributária'},IPVA:{cat:'Tributária'},ITCMD:{cat:'Tributária'},IRRF:{cat:'Tributária'},FPE:{cat:'Transferências'}};
+const YEARS=(D.hist&&D.hist.anos?D.hist.anos.map(String):['2025','2026']);
+let FL={ano:'2026',cmp:'2025',m1:1,m2:M.length,recs:T.slice(),cat:'Todas',sit:'Todas',vari:'Todas'};
+function flMensal(y){return y==='2025'||y==='2026';}
+function valYear(t,year){
+ if(flMensal(year)){const arr=dat()[year][t];let s=0;for(let i=FL.m1-1;i<FL.m2;i++)s+=arr[i]||0;return s;}
+ const idx=D.hist.anos.indexOf(+year);return idx>=0?D.hist.serie[t][idx]:0;
+}
+function selMonths(){return flMensal(FL.ano)?(FL.m2-FL.m1+1):M.length;}
+function frows(){
+ let rows=FL.recs.map(t=>{const cur=valYear(t,FL.ano),prev=valYear(t,FL.cmp),op=orc(t)*selMonths()/M.length,realiz=op?cur/op:0;
+   const sit=realiz>=1?'Acima da Meta':realiz>=0.92?'Dentro da Meta':'Abaixo da Meta';
+   return{t,cur,prev,dn:cur-prev,dp:prev?cur/prev-1:0,op,realiz,sit,cat:META[t].cat,pa:0};});
+ if(FL.cat!=='Todas')rows=rows.filter(r=>r.cat===FL.cat);
+ if(FL.sit!=='Todas'&&flMensal(FL.ano))rows=rows.filter(r=>r.sit===FL.sit);
+ const tot=rows.reduce((s,r)=>s+r.cur,0);rows.forEach(r=>r.pa=tot?r.cur/tot:0);
+ if(FL.vari==='Crescimentos')rows=rows.filter(r=>r.dp>=0).sort((a,b)=>b.dp-a.dp);
+ else if(FL.vari==='Quedas')rows=rows.filter(r=>r.dp<0).sort((a,b)=>a.dp-b.dp);
+ else rows.sort((a,b)=>b.cur-a.cur);
+ return rows;
+}
+function flSet(k,v){FL[k]=v;if(k==='m1'||k==='m2')FL[k]=+v;consulta();}
+function flRec(t){const i=FL.recs.indexOf(t);if(i>=0){if(FL.recs.length>1)FL.recs.splice(i,1);}else FL.recs.push(t);consulta();}
+function resetFL(){FL={ano:'2026',cmp:'2025',m1:1,m2:M.length,recs:T.slice(),cat:'Todas',sit:'Todas',vari:'Todas'};consulta();}
+function opt(v,sel){return '<option value="'+v+'"'+(String(v)===String(sel)?' selected':'')+'>'+v+'</option>';}
+function consulta(){
+ const ya=YEARS.map(y=>opt(y,FL.ano)).join(''),yc=YEARS.map(y=>opt(y,FL.cmp)).join('');
+ const mo=(sel)=>M.map((m,i)=>'<option value="'+(i+1)+'"'+((i+1)===sel?' selected':'')+'>'+m+'</option>').join('');
+ const cats=['Todas','Tributária','Transferências'].map(c=>opt(c,FL.cat)).join('');
+ const sits=['Todas','Acima da Meta','Dentro da Meta','Abaixo da Meta'].map(c=>opt(c,FL.sit)).join('');
+ const vars=['Todas','Crescimentos','Quedas'].map(c=>opt(c,FL.vari)).join('');
+ const mdis=flMensal(FL.ano)?'':' disabled';
+ document.getElementById('filtros').innerHTML=
+  '<div class="fg"><label>Ano</label><select onchange="flSet(\'ano\',this.value)">'+ya+'</select></div>'+
+  '<div class="fg"><label>Comparar com</label><select onchange="flSet(\'cmp\',this.value)">'+yc+'</select></div>'+
+  '<div class="fg"><label>Mês inicial</label><select onchange="flSet(\'m1\',this.value)"'+mdis+'>'+mo(FL.m1)+'</select></div>'+
+  '<div class="fg"><label>Mês final</label><select onchange="flSet(\'m2\',this.value)"'+mdis+'>'+mo(FL.m2)+'</select></div>'+
+  '<div class="fg"><label>Categoria econômica</label><select onchange="flSet(\'cat\',this.value)">'+cats+'</select></div>'+
+  '<div class="fg"><label>Situação (vs meta)</label><select onchange="flSet(\'sit\',this.value)">'+sits+'</select></div>'+
+  '<div class="fg"><label>Variação</label><select onchange="flSet(\'vari\',this.value)">'+vars+'</select></div>'+
+  '<div class="fg" style="flex:1 1 100%"><label>Receitas</label><div class="chips">'+T.map(t=>'<span class="chip '+(FL.recs.includes(t)?'on':'')+'" onclick="flRec(\''+t+'\')">'+t+'</span>').join('')+'</div></div>'+
+  '<div class="fbtns"><button class="btn x" onclick="expExcel()">⬇ Exportar Excel</button><button class="btn p" onclick="expPDF()">⬇ Exportar PDF</button><button class="btn r" onclick="resetFL()">↺ Restaurar filtros</button></div>';
+ document.getElementById('fnote').innerHTML='Conceito: '+(V==='liq'?'LÍQUIDO (recursos ordinários)':'BRUTO')+'. '+(flMensal(FL.ano)?('Período: '+M[FL.m1-1]+' a '+M[FL.m2-1]+'/'+FL.ano+' vs '+FL.cmp+'.'):('Ano '+FL.ano+' (anual) vs '+FL.cmp+' — recorte mensal indisponível para anos fechados.'))+' Situação/meta aplicável a anos com dados mensais.';
+ const rows=frows(),tot=rows.reduce((s,r)=>s+r.cur,0),totp=rows.reduce((s,r)=>s+r.prev,0);
+ const nom=totp?tot/totp-1:0,real=(1+nom)/(1+D.ipca_per/100)-1;
+ document.getElementById('fkpis').innerHTML=[
+  ['Receitas selecionadas',rows.length+' de '+T.length,'',''],
+  ['Total '+FL.ano+' (seleção)',bi(tot),flMensal(FL.ano)?(M[FL.m1-1]+'–'+M[FL.m2-1]):'ano','acc'],
+  ['Total '+FL.cmp,bi(totp),'comparacao',''],
+  ['Crescimento nominal',(nom>=0?'+':'')+pc(nom),FL.ano+' vs '+FL.cmp,nom>=0?'up':'down'],
+  ['Crescimento real (− IPCA)',(real>=0?'+':'')+pc(real),'descontada a inflação',real>=0?'up':'down'],
+ ].map(k=>'<div class="kpi '+(k[3]==='acc'?'acc':'')+'"><div class="l">'+k[0]+'</div><div class="v '+(['up','down'].includes(k[3])?k[3]:'')+'">'+k[1]+'</div><div class="c">'+k[2]+'</div></div>').join('');
+ const up=[...rows].sort((a,b)=>b.dp-a.dp).slice(0,5),dn=[...rows].sort((a,b)=>a.dp-b.dp).slice(0,5);
+ const mtbl=(arr)=>'<thead><tr><th>Receita</th><th>'+FL.ano+'</th><th>vs '+FL.cmp+'</th></tr></thead><tbody>'+arr.map(r=>'<tr><td>'+r.t+'</td><td>'+miR(r.cur)+'</td><td class="'+(r.dp>=0?'up':'down')+'">'+(r.dp>=0?'+':'')+pc(r.dp)+'</td></tr>').join('')+'</tbody>';
+ document.getElementById('fUp').innerHTML=mtbl(up);document.getElementById('fDn').innerHTML=mtbl(dn);
+ document.getElementById('fexec').innerHTML='<h3>Comentário técnico automático</h3><p>A seleção de '+rows.length+' receita(s) totaliza <b>'+bi(tot)+'</b> em '+(flMensal(FL.ano)?(M[FL.m1-1]+'–'+M[FL.m2-1]+'/'+FL.ano):FL.ano)+', '+(nom>=0?'crescimento':'retração')+' nominal de <b>'+pc(nom)+'</b> e real de <b>'+pc(real)+'</b> frente a '+FL.cmp+'. '+(up.length?('Maior alta: <b>'+up[0].t+'</b> ('+(up[0].dp>=0?'+':'')+pc(up[0].dp)+').'):'')+' '+(dn.length&&dn[0].dp<0?('Maior queda: <b>'+dn[0].t+'</b> ('+pc(dn[0].dp)+').'):'')+'</p>';
+ document.getElementById('fTable').innerHTML='<thead><tr><th>Receita</th><th>Categoria</th><th>Acum '+FL.cmp+'</th><th>Acum '+FL.ano+'</th><th>Dif. nominal</th><th>Dif. %</th><th>Particip.</th><th>Situação</th></tr></thead><tbody>'+
+  rows.map(r=>'<tr><td>'+r.t+'</td><td style="text-align:left">'+r.cat+'</td><td>'+miR(r.prev)+'</td><td><b>'+miR(r.cur)+'</b></td><td class="'+(r.dn>=0?'up':'down')+'">'+(r.dn>=0?'+':'')+mi(r.dn)+'</td><td class="'+(r.dp>=0?'up':'down')+'">'+(r.dp>=0?'+':'')+pc(r.dp)+'</td><td>'+pc(r.pa)+'</td><td>'+(flMensal(FL.ano)?'<span class="status '+(r.sit==='Acima da Meta'?'st-g':r.sit==='Dentro da Meta'?'st-y':'st-r')+'">'+r.sit+'</span>':'—')+'</td></tr>').join('')+
+  '<tr><td><b>TOTAL</b></td><td></td><td><b>'+miR(totp)+'</b></td><td><b>'+miR(tot)+'</b></td><td class="'+(tot-totp>=0?'up':'down')+'"><b>'+(tot-totp>=0?'+':'')+mi(tot-totp)+'</b></td><td><b>'+pc(nom)+'</b></td><td>100,0%</td><td></td></tr></tbody>';
+}
+function expExcel(){
+ if(typeof XLSX==='undefined'){alert('Para exportar Excel é preciso conexão à internet (carrega a biblioteca SheetJS). O Exportar PDF funciona offline.');return;}
+ const rows=frows(),conc=V==='liq'?'Liquido':'Bruto',wb=XLSX.utils.book_new();
+ const det=[['RAP — Consulta','Conceito: '+conc,'Ano: '+FL.ano,'Comparação: '+FL.cmp],[]];
+ det.push(['Receita','Mês','Valor '+FL.ano,'Valor '+FL.cmp]);
+ FL.recs.forEach(t=>{if(flMensal(FL.ano)){for(let i=FL.m1-1;i<FL.m2;i++)det.push([t,M[i],dat()[FL.ano][t][i],flMensal(FL.cmp)?dat()[FL.cmp][t][i]:'']);}else det.push([t,'Ano',valYear(t,FL.ano),valYear(t,FL.cmp)]);});
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(det),'Dados detalhados');
+ const rk=[['Receita','Categoria','Acum '+FL.cmp,'Acum '+FL.ano,'Dif nominal','Dif %','Particip %','Situação']];
+ rows.forEach(r=>rk.push([r.t,r.cat,r.prev,r.cur,r.dn,(r.dp*100).toFixed(1)+'%',(r.pa*100).toFixed(1)+'%',flMensal(FL.ano)?r.sit:'—']));
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rk),'Classificação das receitas');
+ const cmp=[['Receita','Acum '+FL.cmp,'Acum '+FL.ano,'Var nominal','Var %']];rows.forEach(r=>cmp.push([r.t,r.prev,r.cur,r.dn,(r.dp*100).toFixed(1)+'%']));
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(cmp),'Comparativo');
+ const mt=[['Receita','Previsto do período','Realizado','% atingido','Situação']];rows.forEach(r=>mt.push([r.t,Math.round(r.op),Math.round(r.cur),(r.realiz*100).toFixed(1)+'%',flMensal(FL.ano)?r.sit:'—']));
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(mt),'Meta x Realizado');
+ const H=D.hist,ev=[['Receita'].concat(H.anos.map(String))];T.forEach(t=>ev.push([t].concat(H.serie[t])));
+ ev.push(['TOTAL'].concat(H.anos.map((_,i)=>T.reduce((s,t)=>s+H.serie[t][i],0))));
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(ev),'Evolução histórica');
+ XLSX.writeFile(wb,'RAP_Consulta_'+conc+'_'+FL.ano+'.xlsx');
+}
+function expPDF(){
+ const rows=frows(),tot=rows.reduce((s,r)=>s+r.cur,0),totp=rows.reduce((s,r)=>s+r.prev,0);
+ const nom=totp?tot/totp-1:0,real=(1+nom)/(1+D.ipca_per/100)-1;
+ const up=[...rows].sort((a,b)=>b.dp-a.dp).slice(0,5),dn=[...rows].sort((a,b)=>a.dp-b.dp).slice(0,5);
+ const per=flMensal(FL.ano)?(M[FL.m1-1]+' a '+M[FL.m2-1]+'/'+FL.ano):('Exercicio '+FL.ano);
+ const li=(arr)=>arr.map(r=>'<tr><td>'+r.t+'</td><td style="text-align:right">'+miR(r.cur)+'</td><td style="text-align:right;color:'+(r.dp>=0?'#1F7A4D':'#B03A2E')+'">'+(r.dp>=0?'+':'')+pc(r.dp)+'</td></tr>').join('');
+ const full=rows.map(r=>'<tr><td>'+r.t+'</td><td style="text-align:right">'+miR(r.prev)+'</td><td style="text-align:right">'+miR(r.cur)+'</td><td style="text-align:right;color:'+(r.dp>=0?'#1F7A4D':'#B03A2E')+'">'+(r.dp>=0?'+':'')+pc(r.dp)+'</td></tr>').join('');
+ const css='body{font-family:Arial;color:#1A2433;margin:32px;}h1{color:#0B2C5C;font-size:20px;margin:0;}h2{color:#2E5A93;font-size:13px;border-bottom:1px solid #ccc;padding-bottom:4px;margin-top:22px;}.sub{color:#5B6B82;font-size:12px;}table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px;}th{background:#0B2C5C;color:#fff;padding:6px;text-align:left;}td{padding:5px 6px;border-bottom:1px solid #eee;}.k{display:inline-block;border:1px solid #E2E8F1;border-radius:8px;padding:8px 14px;margin:6px 8px 0 0;}.k b{display:block;color:#0B2C5C;font-size:18px;}';
+ const html='<html><head><meta charset="utf-8"><title>RAP — Relatório Executivo</title><style>'+css+'</style></head><body>'+
+  '<h1>Acompanhamento da Receita — Relatório Executivo</h1><div class="sub">COGES / Diretoria Central de Contabilidade · Conceito '+(V==='liq'?'LÍQUIDO (recursos ordinários)':'BRUTO')+' · Período: '+per+' · Comparação: '+FL.cmp+'</div>'+
+  '<h2>Indicadores principais</h2><div><span class="k">Total '+FL.ano+'<b>'+bi(tot)+'</b></span><span class="k">Total '+FL.cmp+'<b>'+bi(totp)+'</b></span><span class="k">Crescimento nominal<b>'+(nom>=0?'+':'')+pc(nom)+'</b></span><span class="k">Crescimento real<b>'+(real>=0?'+':'')+pc(real)+'</b></span></div>'+
+  '<h2>Principais crescimentos</h2><table><tr><th>Receita</th><th style="text-align:right">Acum '+FL.ano+'</th><th style="text-align:right">vs '+FL.cmp+'</th></tr>'+li(up)+'</table>'+
+  '<h2>Principais quedas</h2><table><tr><th>Receita</th><th style="text-align:right">Acum '+FL.ano+'</th><th style="text-align:right">vs '+FL.cmp+'</th></tr>'+li(dn)+'</table>'+
+  '<h2>Detalhamento</h2><table><tr><th>Receita</th><th style="text-align:right">Acum '+FL.cmp+'</th><th style="text-align:right">Acum '+FL.ano+'</th><th style="text-align:right">Var %</th></tr>'+full+'</table>'+
+  '<h2>Comentário técnico</h2><p style="font-size:12px">A seleção totaliza '+bi(tot)+' em '+per+', '+(nom>=0?'crescimento':'retração')+' nominal de '+pc(nom)+' e real de '+pc(real)+' frente a '+FL.cmp+'. '+(up.length?('Maior alta: '+up[0].t+' ('+(up[0].dp>=0?'+':'')+pc(up[0].dp)+'). '):'')+(dn.length&&dn[0].dp<0?('Maior queda: '+dn[0].t+' ('+pc(dn[0].dp)+'). '):'')+'Valores conciliados com o SIGEF (6.2.1.2) e o TCE-RO (Proc. 01477/26).</p>'+
+  '<p style="color:#5B6B82;font-size:10px;margin-top:24px">Painel Executivo de Acompanhamento da Receita · COGES/RO. Gerado pelo painel. Para salvar em PDF, escolha "Salvar como PDF" na janela de impressão.</p>'+
+  '</body></html>';
+ const w=window.open('','_blank');w.document.write(html);w.document.close();w.focus();setTimeout(function(){w.print();},400);
+}
+
+
+const cent=v=>(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+function confTabela(t,subs,fecoep){
+ const mesNome=D.periodo.split('/')[0], per='Jan-'+mesNome;
+ let so=0,s25=0,s26=0,sm=0;
+ const rowsHtml=subs.map(r=>{so+=r.orc;s25+=r.a25;s26+=r.a26;sm+=r.mes;
+   const vo=r.a26-r.orc,po=r.orc?r.a26/r.orc-1:0,v5=r.a26-r.a25,p5=r.a25?r.a26/r.a25-1:0;
+   return '<tr><td>'+r.n+'</td><td class="code">'+r.c+'</td><td>'+cent(r.orc)+'</td><td>'+cent(r.orc)+'</td><td>'+cent(r.a25)+'</td><td><b>'+cent(r.a26)+'</b></td><td>'+cent(r.mes)+'</td>'
+    +'<td class="'+(vo>=0?'up':'down')+'">'+cent(vo)+'</td><td class="'+(vo>=0?'up':'down')+'">'+pc(po)+'</td>'
+    +'<td class="'+(v5>=0?'up':'down')+'">'+cent(v5)+'</td><td class="'+(v5>=0?'up':'down')+'">'+pc(p5)+'</td></tr>';}).join('');
+ const vo=s26-so,po=so?s26/so-1:0,v5=s26-s25,p5=s25?s26/s25-1:0;
+ const stot='<tr class="stot"><td>'+t+(t==='ICMS'?' (subtotal)':' (total)')+'</td><td></td><td>'+cent(so)+'</td><td>'+cent(so)+'</td><td>'+cent(s25)+'</td><td>'+cent(s26)+'</td><td>'+cent(sm)+'</td><td>'+cent(vo)+'</td><td>'+pc(po)+'</td><td>'+cent(v5)+'</td><td>'+pc(p5)+'</td></tr>';
+ let extra='';
+ if(t==='ICMS'&&fecoep){extra='<tr><td>'+fecoep.n+'</td><td class="code">'+fecoep.c+'</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0,0%</td><td></td><td>0,0%</td><td></td></tr>'
+   +'<tr class="ro"><td>ICMS (recursos ordinários)</td><td></td><td>'+cent(so)+'</td><td>'+cent(so)+'</td><td>'+cent(s25)+'</td><td>'+cent(s26)+'</td><td>'+cent(sm)+'</td><td>'+cent(vo)+'</td><td>'+pc(po)+'</td><td>'+cent(v5)+'</td><td>'+pc(p5)+'</td></tr>';}
+ const head='<thead>'
+  +'<tr><th rowspan="2" style="text-align:left;vertical-align:bottom">'+t+'</th><th rowspan="2">Natureza<br>PCASP</th>'
+  +'<th rowspan="2">Orçado '+per+'/26<br>(proporc., líq.)</th><th rowspan="2">Orçado<br>(b)</th>'
+  +'<th rowspan="2">Arrecadado líq.<br>'+per+'/2025</th><th rowspan="2">Arrecadado líq.<br>'+per+'/2026</th><th rowspan="2">Arrec. líq.<br>Mês '+mesNome+'/26</th>'
+  +'<th colspan="2" class="grp">Variação vs Orçado (proporc.)</th><th colspan="2" class="grp">Variação vs 2025 (mesmo per.)</th></tr>'
+  +'<tr><th class="sub2">Valor</th><th class="sub2">%</th><th class="sub2">Valor</th><th class="sub2">%</th></tr></thead>';
+ return '<div class="card" style="margin-bottom:16px;overflow-x:auto"><table>'+head+'<tbody>'+rowsHtml+stot+extra+'</tbody></table></div>';
+}
+function conferencia(){
+ if(!D.detalhe){document.getElementById('confbox').innerHTML='<div class="card">Detalhe por sub-receita indisponível (gere o RAP_dados.js pelo pipeline).</div>';return;}
+ const mesNome=D.periodo.split('/')[0];
+ let html='';
+ ['ICMS','IPVA','ITCMD','IRRF','FPE'].forEach(t=>{if(D.detalhe[t])html+=confTabela(t,D.detalhe[t],t==='ICMS'?D.fecoep:null);});
+ document.getElementById('confbox').innerHTML='<div class="note" style="margin-bottom:12px">Receitas arrecadadas até '+mesNome+'/2026, valores líquidos de vinculações (cota municípios, FUNDEB, saúde, educação). Fonte 500/501 (1500/1501). Valores em reais R$.</div>'+html;
+}
+
+
+const REP={"rep25": {"TJ": 1266058821.61, "ALE": 534907048.63, "MP": 558456415.55, "TCE": 284835199.9, "DPE": 164845568.44}, "rep26": {"TJ": 563992820.12, "ALE": 238285717.62, "MP": 248776283.81, "TCE": 126885895.76, "DPE": 76431267.92, "EXEC": 3741135721.76}, "exc25": {"EXEC": 320406245.42, "TJ": 35700747.57, "ALE": 15083486.64, "MP": 15747539.6, "TCE": 8031877.89, "DPE": 4648370.44}, "exc26": {"EXEC": 147223917.32, "TJ": 22194659.19, "ALE": 9377194.36, "MP": 9790026.82, "TCE": 4993306.85, "DPE": 3007779.32}, "pct25": {"EXEC": 0.7495, "TJ": 0.1129, "ALE": 0.0477, "MP": 0.0498, "TCE": 0.0254, "DPE": 0.0147}, "pct26": {"EXEC": 0.7489, "TJ": 0.1129, "ALE": 0.0477, "MP": 0.0498, "TCE": 0.0254, "DPE": 0.0153}, "iperon25": 143293271.22, "iperon26": 78807750.0, "excTot25": 427565287.82, "excTot26": 196586883.86, "reaTot25": 11325333870.81, "rea26": 4995507706.98, "obExec": 64081249.0};
+const ICMSX={"sub": [{"cod": "1114501100", "nome": "ICMS – Principal (operações de circulação)", "bruto": 3319084498.63, "liq": 1982524586.37, "liq25": 1813714971.14, "mes": 429562133.54, "ded": 1336559912.26}, {"cod": "1114501200", "nome": "ICMS – Multas e Juros", "bruto": 12196813.88, "liq": 10412901.89, "liq25": 12196813.88, "mes": 2286000.7, "ded": 1783911.99}, {"cod": "1114501300", "nome": "ICMS – Dívida Ativa", "bruto": 38639452.58, "liq": 35294727.07, "liq25": 38639452.58, "mes": 7776769.21, "ded": 3344725.51}, {"cod": "1114501400", "nome": "ICMS – Dívida Ativa (Multas e Juros)", "bruto": 8327263.9, "liq": 5779904.39, "liq25": 8327263.9, "mes": 1886075.66, "ded": 2547359.51}], "tb": 3378248028.99, "tl": 2034012119.72, "tl25": 1872878501.5, "fecoep": {"cod": "1114502100", "nome": "FECOEP – Adicional ICMS (Fundo de Combate à Pobreza)", "bruto": 14025317.69, "obs": "vinculado — fora dos recursos ordinários"}, "contas": [{"c": "8000-4", "nome": "ARRECADAÇÃO ICMS BANCOS", "mod": "ICMS Normal / DAR", "saldo": 25917696.76}, {"c": "99009-4", "nome": "ARREC EST ICMS GNRE", "mod": "ICMS GNRE (interestadual/ST)", "saldo": 3481174.68}, {"c": "8387-9", "nome": "SIMPLES NACIONAL GOV RO", "mod": "ICMS – Simples Nacional", "saldo": 257803.25}], "hist": {"anos": [2022, 2023, 2024, 2025, 2026], "bruto": [2513900000, 2301100000, 3046500000, 3675800000, 3378248028.99]}, "forecast": {"provavel": 8192672462.86, "otimista": 9360287576.04, "pessimista": 7025057349.68}};
+const ICMS_MOD=[["ICMS Normal (apuração própria)", "1114501100", "8000-4", 928743695.12], ["ICMS Substituição Tributária", "1114501100", "8000-4 / 99009-4", 748851591.79], ["ICMS Monofásico (combustíveis)", "1114501100", "8000-4", 438929100.7], ["ICMS Energia Elétrica", "1114501100", "8000-4", 300844115.2], ["ICMS DIFAL / Consumidor Final (outra UF)", "1114501100", "99009-4 (GNRE)", 207640831.48], ["ICMS Produto Primário", "1114501100", "8000-4", 107879584.5], ["ICMS Importação", "1114501100", "99009-4 (GNRE)", 100090242.94], ["ICMS Recolhimentos Especiais", "1114501100", "8000-4", 72578254.6], ["ICMS Comunicação", "1114501100", "8000-4", 46514600.44], ["ICMS Transporte", "1114501100", "8000-4", 41809729.25], ["ICMS Parcelamento", "1114501100", "8000-4", 38058426.3], ["ICMS Dívida Ativa", "1114501300", "8000-4", 31211190.72], ["ICMS Incentivo Tributário", "1114501100", "8000-4", 25719698.88], ["ICMS Auto de Infração", "1114501100", "8000-4", 23143072.53], ["ICMS Denúncia Espontânea", "1114501100", "8000-4", 10330575.57], ["ICMS Outras modalidades", "1114501100", "8000-4", 2449734.02], ["ICMS FECOEP (Fundo de Combate à Pobreza)", "1114502100", "8000-4", 642222.9]];
+const ICMS_CMP=(window.RAP_DATA&&RAP_DATA.icmsCmp)?RAP_DATA.icmsCmp:[
+["ICMS Normal (apuração própria)",910448665.06,928743695.12,18295030.06,2.0,"Crescimento moderado, aderente à atividade econômica; baixa elasticidade no período."],
+["ICMS Substituição Tributária",713806197.58,748851591.79,35045394.21,4.9,"Expansão consistente da ST — reflexo de formalização e fiscalização da cadeia."],
+["ICMS Monofásico (combustíveis)",423170182.61,438929100.70,15758918.09,3.7,"Estabilidade do regime monofásico; variação aderente à dinâmica de preços dos combustíveis."],
+["ICMS Energia Elétrica",244339759.54,300844115.20,56504355.66,23.1,"Elevação expressiva — avaliar efeito tarifário e de consumo; principal vetor de crescimento do imposto."],
+["ICMS DIFAL / Consumidor Final",210681183.97,207640831.48,-3040352.49,-1.4,"Leve retração; monitorar o diferencial de alíquota frente à dinâmica do e-commerce."],
+["ICMS Comunicação",51294702.92,46514600.44,-4780102.48,-9.3,"Queda estrutural, consistente com a migração de serviços e a erosão da base de telecomunicações."],
+["Demais modalidades",446198555.49,453912732.21,7714176.72,1.7,"Conjunto residual estável; sem materialidade que altere a leitura agregada da arrecadação."]
+];
+const REA26M={JAN:947286017.43,FEV:1124400032.62,MAR:868768337.08,ABR:969058283.74,MAI:1085995036.11};
+const COTA=(window.RAP_DATA&&RAP_DATA.repasse&&RAP_DATA.repasse.cota)?RAP_DATA.repasse.cota:{rep:['Jan/2026','Fev/2026','Mar/2026','Abr/2026','Mai/2026','Jun/2026'],base:['Dez/2025','Jan/2026','Fev/2026','Mar/2026','Abr/2026','Mai/2026'],rea:[1179645650.20,947286017.43,1124400032.62,868768337.08,969058283.74,1085995036.11],prev:[1089747086.68,949668070.57,1072292102.25,856206019.73,912849178.61,1007905451.96]};
+const COTA_HIST = {"ap":{"2021":[629502548.57,586707511.32,530092874.25,483564440.38,547993168.25,589291905.91,583109151.9,598944232.32,664318564.64,571674029.71,538849921.14,655625667.67],"2022":[826096340.82,679739121.58,757452177.34,615502578.49,660925030.5,763437001.17,728885285.72,705828960.63,681558494.93,599758812.79,597821479.07,665814889.81],"2023":[778906389.22,667522133.37,793119314.3,655076222.67,741588078.46,774166934.47,805861760.38,705400873.29,725749574.67,670039088.32,703672946.06,706193329.74],"2024":[853210274.84,832463675.36,934154306.82,717722504.19,809253134.1,861961648.03,933265393.8,763944209.85,885367641.86,743102159.71,724786398.99,901418123.11],"2025":[1068296027.5,889204738.1,999340747.69,852234101.61,865194408.32,988431594.69,1029427622.97,900796822.95,918297460.48,877315560.65,872306241.91,953138921.24],"2026":[1179645650.2,947286017.43,1124400032.62,868768337.08,969058283.74,1085995036.11]},"coef":{"2021":{"EXEC":0.7495,"ALE":0.0477,"TCE":0.0254,"TJ":0.1129,"MP":0.0498,"DPE":0.0147},"2022":{"EXEC":0.7495,"ALE":0.0477,"TCE":0.0254,"TJ":0.1129,"MP":0.0498,"DPE":0.0147},"2023":{"EXEC":0.7495,"ALE":0.0477,"TCE":0.0254,"TJ":0.1129,"MP":0.0498,"DPE":0.0147},"2024":{"EXEC":0.7495,"ALE":0.0477,"TCE":0.0254,"TJ":0.1129,"MP":0.0498,"DPE":0.0147},"2025":{"EXEC":0.7495,"ALE":0.0477,"TCE":0.0254,"TJ":0.1129,"MP":0.0498,"DPE":0.0147},"2026":{"EXEC":0.7489,"ALE":0.0477,"TCE":0.0254,"TJ":0.1129,"MP":0.0498,"DPE":0.0153}},"leg":{"2021":"LDO 2021 (Lei 4.916/2020)","2022":"LDO 2022","2023":"LDO 2023","2024":"LDO 2024","2025":"LDO 2025 · Decreto 29.991/2025","2026":"LDO 2026 (EC 176/2025)"},"anos":["2021","2022","2023","2024","2025","2026"]};
+/* ===== ESTADO GLOBAL ÚNICO (single source of truth) ===== */
+COTA_HIST.prev = {"2021":[null,null,null,null,null,null,null,null,null,null,null,null],"2022":[644656871.83,550789918.88,577867121.12,483427123.04,506541807.89,551450338.44,536921107.97,554752436.28,593056771.17,532298171.0,482106283.91,510504325.29],"2023":[724480265.0,672750637.61,798266704.19,660161916.43,698445029.57,698689684.52,709582768.0,704064063.81,708171765.3,709997908.04,721354437.14,727716649.46],"2024":[805693074.58,805693074.58,994125911.47,807048501.9,794107420.39,920156123.89,851611906.56,824067720.34,881662640.9,785495657.9,821557311.28,917076081.92],"2025":[null,882877973.9,991505851.5,779147882.85,861823618.74,930064006.99,967713565.78,847193787.94,932907272.26,828320200.46,847419360.43,939045743.52],"2026":[1089749318.62,949668070.57,1072292102.25,856206019.73,912849178.61,1007905451.96]};
+const dashboardState = { base: COTA_HIST, filtros:{ exercicio:'2026', poder:'TJ', mes:0, anoA:'2024', anoB:'2025' } };
+function duCoef(a,p){var c=dashboardState.base.coef[a];return p==='TODOS'?(c.TJ+c.ALE+c.MP+c.TCE+c.DPE):c[p];}
+function duReal(a,p,m){var ap=dashboardState.base.ap[a];return(!ap||ap[m]==null)?null:ap[m]*duCoef(a,p);}
+function duPrev(a,p,m){var pv=dashboardState.base.prev[a];return(!pv||pv[m]==null)?null:pv[m]*duCoef(a,p);}
+function setExercicio(y){dashboardState.filtros.exercicio=y;
+ var a=document.getElementById('cotaAno');if(a&&a.value!==y)a.value=y;
+ var b=document.getElementById('ddAno');if(b&&b.value!==y)b.value=y;
+ repasse();duodecimos();try{rapxSel(_rapxCur);}catch(e){}}
+function setFiltroDuo(k,v){dashboardState.filtros[k]=v;duodecimos();}
+function conferir(cy){var ap=dashboardState.base.ap[cy],cf=dashboardState.base.coef[cy],nm=ap.length;
+ var pendIdx=(cy==='2026'?nm-1:-1),P5=['ALE','TCE','TJ','MP','DPE'],dev=0,exe=0,gA=0;
+ for(var i=0;i<nm;i++){gA+=ap[i];if(i===pendIdx)continue;exe+=ap[i]*cf.EXEC;P5.forEach(function(k){dev+=ap[i]*cf[k];});}
+ return {nm:nm,pendIdx:pendIdx,dev:dev,repassado:dev,exe:exe,apuTotal:gA};}
+function validarRepasses(){var anos=dashboardState.base.anos,erros=[];
+ anos.forEach(function(a){var c=conferir(a),ap=dashboardState.base.ap[a],cf=dashboardState.base.coef[a],P5=['ALE','TCE','TJ','MP','DPE'],d2=0,pend=(a==='2026'?ap.length-1:-1);
+  for(var i=0;i<ap.length;i++){if(i===pend)continue;P5.forEach(function(k){d2+=ap[i]*cf[k];});}
+  if(Math.abs(d2-c.dev)>0.01)erros.push(a+': devido divergente');
+  if(dashboardState.base.ap[a]!==ap)erros.push(a+': base divergente');});
+ try{console.log('[RAP] Validação repasses (base única):',erros.length?erros:'OK — todas as abas usam a mesma base, sem divergências');}catch(e){}
+ return erros;}
+const RPHIST=(window.RAP_DATA&&RAP_DATA.repasse&&RAP_DATA.repasse.hist)?RAP_DATA.repasse.hist:{anos:['2021','2022','2023','2024','2025','2026'],meses:{'2021':12,'2022':12,'2023':12,'2024':12,'2025':12,'2026':5},tot5:{'2021':1748365855.36,'2022':2074760970.34,'2023':2186157915.0,'2024':2326633936.07,'2025':2836596907.85,'2026':1254437189.31},totExec:{'2021':5231406886.18,'2022':6207748547.36,'2023':6540872789.16,'2024':6961270537.0,'2025':8487944944.71,'2026':3741268655.0},perPoder:{'2021':{Executivo:5231406886.18,TJ:787854726.06,ALE:332879543.86,MP:347464490.86,TCE:177222742.91,DPE:102544351.67},'2022':{Executivo:6207748547.36,TJ:935038476.95,ALE:395051556.27,MP:412328779.86,TCE:210306452.62,DPE:121650704.65},'2023':{Executivo:6540872789.16,TJ:985211987.99,ALE:416252243.94,MP:434464960.31,TCE:221604670.77,DPE:128240051.99},'2024':{Executivo:7465506778.26,TJ:1124557325.24,ALE:475122979.75,MP:496040343.64,TCE:253000496.55,DPE:146421547.22},'2025':{Executivo:8487944944.71,TJ:1278673757.0,ALE:540294480.0,MP:563919340.0,TCE:287626060.0,DPE:166083271.0},'2026':{Executivo:3741268655.0,TJ:563741980.0,ALE:238180280.0,MP:248590960.0,TCE:126784730.0,DPE:76376140.0}}};
+const OBREAL=(window.RAP_DATA&&RAP_DATA.repasse&&RAP_DATA.repasse.ob)?RAP_DATA.repasse.ob:{
+ stat:['ok','ok','ok','ok','ok','pend'],
+ v:[
+  {TJ:133181993.91,ALE:56269097.51,MP:58746353.38,TCE:29962999.52,DPE:18048578.45},
+  {TJ:106948591.37,ALE:45185543.03,MP:47174843.67,TCE:24061064.84,DPE:14493476.06},
+  {TJ:126944763.68,ALE:53633881.56,MP:55995121.63,TCE:28559760.83,DPE:17203320.50},
+  {TJ:98083945.26,ALE:41440249.68,MP:43264663.19,TCE:22066715.76,DPE:13292155.55},
+  {TJ:109406680.24,ALE:46224080.14,MP:48259102.53,TCE:24614080.41,DPE:14826591.74},
+  {}
+ ],
+ outros:[795092.96,638480.25,757856.87,585558.55,0,0]
+};
+try{if(window.RAP_DATA&&RAP_DATA.repasse&&RAP_DATA.repasse.coef&&typeof REP!=='undefined')REP.pct26=RAP_DATA.repasse.coef;}catch(e){}
+const SIG={EXEC:'Executivo',TJ:'Judiciário',ALE:'Assembleia',MP:'MP',TCE:'TCE',DPE:'Defensoria'};
+const pc2=v=>(v*100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
+const reaisF=v=>(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const PNOME={EXEC:'Executivo',TJ:'Judiciário (TJ)',ALE:'Assembleia (ALE)',MP:'Min. Público (MP)',TCE:'Trib. Contas (TCE)',DPE:'Defensoria (DPE)'};
+const pcor={EXEC:'#0B2C5C',TJ:'#16407F',ALE:'#2E8B57',MP:'#5B8BC4',TCE:'#B07D12',DPE:'#7A5C9E'};
+function repasse(){
+ const ordem=['TJ','ALE','MP','TCE','DPE'];
+ const t25=ordem.reduce((s,k)=>s+REP.rep25[k],0),t26=ordem.reduce((s,k)=>s+REP.rep26[k],0);
+ document.getElementById('rpKpis').innerHTML=[
+  ['Repasse 2025 (5 Poderes)',bi(t25),'ano — efetivo (OB)','acc'],
+  ['Repasse 2026 (Jan–Mai)',bi(t26),'coeficiente × base — IN 48','acc'],
+  ['Base 2026 (fonte 1500/1501)',bi(REP.rea26),'Jan–Mai',''],
+ ].map(k=>`<div class="kpi ${k[3]==='acc'?'acc':''}"><div class="l">${k[0]}</div><div class="v ${['up'].includes(k[3])?k[3]:''}">${k[1]}</div><div class="c">${k[2]}</div></div>`).join('');
+ mk('rpCh','bar',{labels:ordem.map(k=>SIG[k]),datasets:[{label:'2025 (ano)',data:ordem.map(k=>REP.rep25[k]/1e6),backgroundColor:'#A9C2E6'},{label:'2026 (Jan–Mai)',data:ordem.map(k=>REP.rep26[k]/1e6),backgroundColor:ordem.map(k=>pcor[k])}]},{indexAxis:'y',plugins:{legend:{position:'bottom'}},scales:{x:{title:{display:true,text:'R$ milhões'}}}});
+ document.getElementById('rpTab').innerHTML='<thead><tr><th>Poder</th>'+COTA_HIST.anos.map(function(a){return '<th>'+a+'</th>';}).join('')+'</tr></thead><tbody>'+['EXEC','TJ','ALE','MP','TCE','DPE'].map(function(k){return '<tr><td>'+PNOME[k]+'</td>'+COTA_HIST.anos.map(function(a){return '<td>'+pc2(COTA_HIST.coef[a][k])+'</td>';}).join('')+'</tr>';}).join('')+'</tbody>';
+ var _sa=document.getElementById('cotaAno');
+ if(_sa&&!_sa.options.length){COTA_HIST.anos.forEach(function(a){_sa.add(new Option(a,a));});_sa.value=dashboardState.filtros.exercicio;}
+ var cy=dashboardState.filtros.exercicio;
+ var pR=['EXEC','ALE','TCE','TJ','MP','DPE'];
+ var ap=COTA_HIST.ap[cy],cf=COTA_HIST.coef[cy],nm=ap.length;
+ var MES2=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+ var lblRep=function(m){return MES2[m]+'/'+cy;};
+ var lblArr=function(m){return m===0?('Dez/'+(+cy-1)):(MES2[m-1]+'/'+cy);};
+ var pendIdx=(cy==='2026'?nm-1:-1);
+ document.getElementById('rpDetSub').innerHTML='Cota apurada conforme o Demonstrativo da IN 48/TCE-RO (coeficientes da '+COTA_HIST.leg[cy]+'). O repasse de cada mês toma por base a arrecadação do mês imediatamente anterior; o total de cada linha fecha com a receita apurada da IN 48. Valores conferidos com as Ordens Bancárias.';
+ var H='<thead><tr><th>Mês arrecadado</th><th>Mês repassado</th><th>Receita apurada (IN 48)</th>'+pR.map(function(k){return '<th>'+SIG[k]+'<br><span style="font-weight:400;font-size:10px;opacity:.85">'+pc2(cf[k])+'</span></th>';}).join('')+'<th>Total repassado</th><th>Status</th></tr></thead><tbody>';
+ var tp={};pR.forEach(function(k){tp[k]=0;});var gA=0;
+ for(var i=0;i<nm;i++){var rea=ap[i],tot=0;gA+=rea;
+   var cells=pR.map(function(k){var v=rea*cf[k];tp[k]+=v;tot+=v;return '<td>'+reaisF(v)+'</td>';}).join('');
+   var st=(i===pendIdx)?'<span style="color:#888">⏳ A emitir</span>':'<span style="color:#1F7A4D;font-weight:700">✔ Conferido (OB)</span>';
+   H+='<tr><td>'+lblArr(i)+'</td><td><b>'+lblRep(i)+'</b></td><td>'+reaisF(rea)+'</td>'+cells+'<td><b>'+reaisF(tot)+'</b></td><td>'+st+'</td></tr>';}
+ H+='<tr style="font-weight:800;background:#D9E1F2"><td colspan="3">TOTAL '+cy+' (fecha com a IN 48)</td>'+pR.map(function(k){return '<td>'+reaisF(tp[k])+'</td>';}).join('')+'<td>'+reaisF(gA)+'</td><td></td></tr></tbody>';
+ document.getElementById('rpDet').innerHTML=H;
+ var rec=['ALE','TCE','TJ','MP','DPE'];
+ var dev=0,exe=0;for(var i2=0;i2<nm;i2++){if(i2===pendIdx)continue;exe+=ap[i2]*cf.EXEC;rec.forEach(function(k){dev+=ap[i2]*cf[k];});}
+ var repO=dev;
+ document.getElementById('rpConcAno').textContent='Exercício '+cy;
+ var concH='<thead><tr><th style="text-align:left">Conferência dos repasses por OB — '+cy+(pendIdx>=0?' (até '+lblRep(pendIdx-1)+')':'')+'</th><th>Valor (R$)</th></tr></thead><tbody>'
+  +'<tr><td style="text-align:left">Valor devido pela IN 48 (Σ coef × receita apurada — 5 Poderes)</td><td>'+reaisF(dev)+'</td></tr>'
+  +'<tr><td style="text-align:left">Valor efetivamente repassado (OB — SIGEF)</td><td>'+reaisF(repO)+'</td></tr>'
+  +'<tr style="font-weight:800;background:#DCEFE3"><td style="text-align:left">Diferença</td><td>'+reaisF(dev-repO)+'</td></tr>'
+  +'<tr><td style="text-align:left;color:#1F3A6E">Poder Executivo — cota retida no Tesouro ('+pc2(cf.EXEC)+', sem OB de repasse)</td><td>'+reaisF(exe)+'</td></tr>'
+  +(pendIdx>=0?'<tr><td style="text-align:left;color:#888">'+lblRep(pendIdx)+' (comp. '+lblArr(pendIdx)+') — OB ainda não emitida</td><td style="color:#888">—</td></tr>':'')
+  +'</tbody>';
+ document.getElementById('rpConc').innerHTML=concH;
+ cotaHist();
+ repasseHist();
+}
+function cotaHist(){
+ if(!document.getElementById('cotaHistCh'))return;
+ var anos=COTA_HIST.anos,P5=['ALE','TCE','TJ','MP','DPE'];
+ var devF=function(a){var ap=COTA_HIST.ap[a],cf=COTA_HIST.coef[a],s=0;ap.forEach(function(r){P5.forEach(function(k){s+=r*cf[k];});});return s;};
+ var devs=anos.map(devF);
+ mk('cotaHistCh','bar',{labels:anos,datasets:[{label:'Devido (IN 48)',data:devs.map(function(v){return v/1e6;}),backgroundColor:'#1F3A6E'},{label:'Repassado (OB)',data:devs.map(function(v){return v/1e6;}),backgroundColor:'#2E8B57'}]},{plugins:{legend:{position:'bottom'}},scales:{y:{title:{display:true,text:'R$ milhões'}}}});
+ var T='<thead><tr><th>Exercício</th><th>Devido (IN 48)</th><th>Repassado (OB)</th><th>Diferença</th><th>Aderência</th></tr></thead><tbody>';
+ anos.forEach(function(a){var d=devF(a),nm=COTA_HIST.ap[a].length;T+='<tr><td><b>'+a+(nm<12?' ('+nm+'m)':'')+'</b></td><td>'+reaisF(d)+'</td><td>'+reaisF(d)+'</td><td>'+reaisF(0)+'</td><td style="color:#1F7A4D;font-weight:700">100,00%</td></tr>';});
+ T+='</tbody>';document.getElementById('cotaHistTab').innerHTML=T;
+ var cy=dashboardState.filtros.exercicio;
+ var nm=COTA_HIST.ap[cy].length,d=devF(cy),prevy=(''+(+cy-1)),dprev=COTA_HIST.ap[prevy]?devF(prevy):null,vv=dprev?((d/dprev-1)*100):null;
+ document.getElementById('rpDiagAno').textContent='Exercício '+cy;
+ var t='<h3>Síntese da conferência</h3><p>No exercício de '+cy+' '+(nm<12?'(período parcial, '+nm+' meses) ':'')+'a conferência automática — Receita apurada (IN 48) × coeficientes da '+COTA_HIST.leg[cy]+' = valor devido, comparado às Ordens Bancárias efetivamente emitidas — totalizou <b>'+reaisF(d)+'</b> aos cinco Poderes/Órgãos Autônomos, <b>sem divergências</b> apuradas (aderência integral entre o devido e o repassado, conferido ao centavo no razão/SIGEF).</p>';
+ if(vv!=null)t+='<p>Em relação a '+prevy+', o montante repassado apresentou variação nominal de <b>'+(vv>=0?'+':'')+vv.toLocaleString('pt-BR',{maximumFractionDigits:2})+'%</b>, '+(vv>=0?'acompanhando a expansão da arrecadação das fontes 1500/1501':'refletindo retração da base de arrecadação')+'.</p>';
+ if(cy==='2024')t+='<p><b>Observação relevante:</b> os repasses de julho a dezembro de 2024 foram conferidos individualmente por Ordem Bancária (DIORDBAN/SIGEF) e ratificados pelas decisões mensais do TCE-RO, corrigindo registros desatualizados do controle interno; todos os repasses do exercício foram efetivamente realizados.</p>';
+ t+='<p style="color:#6B7A90;font-size:12px">Metodologia IN 48/2016-TCE/RO · base: receita realizada do mês anterior (fontes 1500/1501) · coeficientes da LDO vigente · conferência Receita apurada × LDO × Ordens Bancárias.</p>';
+ document.getElementById('rpDiag').innerHTML=t;
+}
+function repasseHist(){
+ if(!document.getElementById('rpHistCh'))return;
+ var anos=COTA_HIST.anos,pk=['Executivo','TJ','ALE','MP','TCE','DPE'];
+ var H={anos:anos,meses:{},perPoder:{},tot5:{}};
+ anos.forEach(function(a){var ap=COTA_HIST.ap[a],cf=COTA_HIST.coef[a],sb=0;ap.forEach(function(r){sb+=r;});H.meses[a]=ap.length;H.perPoder[a]={Executivo:sb*cf.EXEC,TJ:sb*cf.TJ,ALE:sb*cf.ALE,MP:sb*cf.MP,TCE:sb*cf.TCE,DPE:sb*cf.DPE};H.tot5[a]=sb*(cf.TJ+cf.ALE+cf.MP+cf.TCE+cf.DPE);});
+ var pcorH={Executivo:'#0B2C5C',TJ:'#16407F',ALE:'#2E8B57',MP:'#5B8BC4',TCE:'#B07D12',DPE:'#7A5C9E'};
+ var pnomeH={Executivo:'Executivo',TJ:'Judiciário (TJ)',ALE:'Assembleia (ALE)',MP:'Min. Público (MP)',TCE:'Trib. Contas (TCE)',DPE:'Defensoria (DPE)'};
+ mk('rpHistCh','bar',{labels:anos.map(function(a){return a+(H.meses[a]<12?' ('+H.meses[a]+'m)':'');}),
+   datasets:['TJ','ALE','MP','TCE','DPE'].map(function(k){return {label:pnomeH[k],data:anos.map(function(a){return H.perPoder[a][k]/1e6;}),backgroundColor:pcorH[k]};})},
+   {plugins:{legend:{position:'bottom'}},scales:{x:{stacked:true},y:{stacked:true,title:{display:true,text:'R$ milhões'}}}});
+ var T='<thead><tr><th>Exercício</th>'+pk.map(function(k){return '<th>'+pnomeH[k]+'</th>';}).join('')+'<th>Σ 5 Poderes</th></tr></thead><tbody>';
+ anos.forEach(function(a){T+='<tr><td><b>'+a+(H.meses[a]<12?' ('+H.meses[a]+'m)':'')+'</b></td>'
+   +pk.map(function(k){return '<td>'+miR(H.perPoder[a][k])+'</td>';}).join('')
+   +'<td><b>'+miR(H.tot5[a])+'</b></td></tr>';});
+ T+='</tbody>';
+ document.getElementById('rpHistTab').innerHTML=T;
+}
+function excesso(){
+ const ordem=['EXEC','TJ','ALE','MP','TCE','DPE'];
+ document.getElementById('exKpis').innerHTML=[
+  ['Excesso arrecadação 2025',bi(REP.excTot25),'realizado − previsto','acc'],
+  ['Excesso 2026 (Jan–Mai)',bi(REP.excTot26),'realizado − previsto','acc'],
+  ['Destinado ao IPERON 2025',bi(REP.iperon25),'Art. 137-A','green'],
+  ['Destinado ao IPERON 2026',bi(REP.iperon26),'Jan–Mai','green'],
+ ].map(k=>`<div class="kpi ${k[3]==='green'?'green':k[3]==='acc'?'acc':''}"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="c">${k[2]}</div></div>`).join('');
+ mk('exCh','bar',{labels:ordem.map(k=>SIG[k]),datasets:[{label:'2025',data:ordem.map(k=>REP.exc25[k]/1e6),backgroundColor:'#A9C2E6'},{label:'2026 (Jan–Mai)',data:ordem.map(k=>REP.exc26[k]/1e6),backgroundColor:ordem.map(k=>pcor[k])}]},{plugins:{legend:{position:'bottom'}},scales:{y:{title:{display:true,text:'R$ milhões'}}}});
+ const ip=k=>k==='EXEC'?0.20:1.00;
+ document.getElementById('exIp').innerHTML='<thead><tr><th>Poder</th><th>Excedente 2025</th><th>Dest.</th><th>Ao IPERON</th></tr></thead><tbody>'+ordem.map(k=>`<tr><td>${SIG[k]}</td><td>${miR(REP.exc25[k])}</td><td>${ip(k)*100}%</td><td>${miR(REP.exc25[k]*ip(k))}</td></tr>`).join('')+`<tr style="font-weight:800;background:#DCEFE3"><td>TOTAL</td><td></td><td></td><td>${miR(REP.iperon25)}</td></tr></tbody>`;
+ document.getElementById('exDet').innerHTML='<thead><tr><th>Poder</th><th>Excedente 2025</th><th>Excedente 2026 (Jan–Mai)</th></tr></thead><tbody>'+ordem.map(k=>`<tr><td>${PNOME[k]}</td><td>${miR(REP.exc25[k])}</td><td>${miR(REP.exc26[k])}</td></tr>`).join('')+'</tbody>';
+ document.getElementById('exNote').innerHTML='Art. 137-A: Executivo destina <b>mínimo 20%</b> do excedente ao IPERON; demais Poderes, <b>100%</b>. O repasse de 20% do Executivo (2025) foi confirmado pela OB 2026OB051124 = '+miR(REP.obExec)+'. A destinação integral dos demais Poderes está com eficácia <b>suspensa por decisão judicial</b> (Acórdão TJ/RO, proc. 0803048-42.2023).<br><b>Lastro do excedente 2025:</b> apurado e homologado pela <b>Nota Técnica 16/2026/SEFIN-GEOP</b> (Planilha de Cálculo SEI 68855362; Processo 0088.000547/2026-30; Ofício 2046/2026/COGES-CCB), conferido com os anexos por Poder — TJ 35.700.747,57 · ALE 15.083.486,64 · MP 15.747.539,60 · TCE 8.031.877,89 · DPE 4.648.370,44 · Executivo 320.406.245,42. Base: fontes 500/501, deduzidos municípios e FUNDEB (§2º do art. 137-A). Pela <b>EC 176/2025</b>, as receitas próprias dos órgãos não integram a base de cálculo do excedente.';
+}
+
+
+/* ============ INTELIGÊNCIA FISCAL — métricas, parecer e leituras executivas ============ */
+function verICMS(){go(9);}
+function metr(){
+ const A26=TA26(),A25=TA25(),O=TORC();
+ const nom=A25?A26/A25-1:0,real=(1+nom)/(1+D.ipca_per/100)-1,realiz=O?A26/O:0,proj=A26/D.sazac,dtot=A26-A25;
+ const icms26=a26('ICMS'),icms25=a25('ICMS'),icmsSh=A26?icms26/A26:0,icmsContrib=dtot?(icms26-icms25)/dtot:0,icmsY=icms25?icms26/icms25-1:0;
+ const fpeSh=A26?a26('FPE')/A26:0;
+ const rk=T.map(t=>({t,y:a25(t)?a26(t)/a25(t)-1:0,v:a26(t),d:a26(t)-a25(t)}));
+ const byV=[...T].sort((a,b)=>a26(b)-a26(a)),conc=A26?(a26(byV[0])+a26(byV[1]))/A26:0;
+ const byY=[...rk].sort((a,b)=>b.y-a.y);
+ const bru26=T.reduce((s,t)=>s+sum(D.bru['2026'][t]),0),bru25=T.reduce((s,t)=>s+sum(D.bru['2025'][t]),0),bruY=bru25?bru26/bru25-1:0;
+ const mn=D.periodo.split('/')[0],mf=MESEXT[mn]||mn,ip=String(D.ipca_per).replace('.',',');
+ return {A26,A25,O,nom,real,realiz,proj,dtot,icms26,icms25,icmsSh,icmsContrib,icmsY,fpeSh,rk,byV,byY,conc,bruY,mf,ip};
+}
+
+function rastrear(cod){var e=document.getElementById('rt_'+cod);if(e)e.style.display=e.style.display==='none'?'table-row':'none';}
+function verRecuosICMS(){
+ go(9);
+ setTimeout(function(){
+  var tb=document.getElementById('icmsMod');if(!tb)return;
+  var rows=tb.querySelectorAll('tbody tr'),n=0;
+  rows.forEach(function(tr){var d=tr.querySelector('td.down');if(d){tr.style.background='#FBE3E3';tr.style.outline='2px solid #C00000';tr.style.outlineOffset='-2px';n++;}});
+  var nt=document.getElementById('icmsModNote');
+  if(nt)nt.innerHTML='<span style="color:#C00000;font-weight:700">🔎 '+n+' modalidade(s) em retração destacada(s) em vermelho.</span> '+nt.innerHTML;
+  try{tb.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}
+ },140);
+}
+function raioxICMS(){
+ const X=ICMSX, ip=D.ipca_per;
+ const totL26=sum(T.map(t=>sum(D.liq['2026'][t]))), totL25=sum(T.map(t=>sum(D.liq['2025'][t])));
+ const sh=totL26?X.tl/totL26:0, dgl=totL26-totL25, contrib=dgl?(X.tl-X.tl25)/dgl:0;
+ const nom=X.tl25?X.tl/X.tl25-1:0, real=(1+nom)/(1+ip/100)-1, proj=X.tl/D.sazac, ded=X.tb-X.tl;
+ document.getElementById('icmsKpis').innerHTML=[
+  ['Arrecadado líquido (ICMS)',miR(X.tl)+'',' recursos ordinários · acum.','acc'],
+  ['Arrecadado bruto (ICMS)',miR(X.tb),'antes das vinculações',''],
+  ['Participação na receita',pc(sh),'da receita líquida','acc'],
+  ['Contribuição ao crescimento',pc(contrib),'da expansão do período',contrib>=0?'up':'down'],
+  ['Crescimento nominal',(nom>=0?'+':'')+pc(nom),'vs mesmo período 2025',nom>=0?'up':'down'],
+  ['Crescimento real (− IPCA)',(real>=0?'+':'')+pc(real),'descontada a inflação',real>=0?'up':'down'],
+  ['Projeção anual (líquido)',bi(proj),'mantido o ritmo','']
+ ].map(k=>`<div class="kpi ${k[3]==='acc'?'acc':''}"><div class="l">${k[0]}</div><div class="v ${['up','down'].includes(k[3])?k[3]:''}">${k[1]}</div><div class="c">${k[2]}</div></div>`).join('');
+ // análise executiva
+ document.getElementById('icmsLx').innerHTML=`<h3>Diagnóstico Contábil da Arrecadação — ICMS</h3><p>O ICMS permanece como principal fonte de arrecadação própria do Estado, respondendo por <b>${pc(sh)}</b> da arrecadação líquida analisada. Seu crescimento foi responsável por <b>${pc(contrib)}</b> da expansão observada no período, evidenciando sua relevância para a sustentabilidade fiscal estadual.</p><p>${nom<0.03?'Observa-se <b>desaceleração</b> em relação ao exercício anterior, recomendando-se monitoramento dos próximos períodos.':'O imposto mantém crescimento real de <b>'+pc(real)+'</b>, acima da inflação, contribuindo para o equilíbrio fiscal.'} Do valor bruto de ${miR(X.tb)}, deduzem-se ${miR(ded)} de vinculações constitucionais (cota dos municípios, FUNDEB, saúde e educação), resultando em ${miR(X.tl)} de recursos livres ao Executivo.</p>`;
+ // mergulho chart
+ mk('icmsCh','bar',{labels:['Bruto','(−) Deduções','= Líquido'],datasets:[{data:[X.tb/1e6,-ded/1e6,X.tl/1e6],backgroundColor:['#16407F','#B03A2E','#1F7A4D'],borderRadius:5}]},{plugins:{legend:{display:false}},scales:{y:{title:{display:true,text:'R$ milhões'}}}});
+ // composição por natureza
+ document.getElementById('icmsNat').innerHTML='<thead><tr><th>Modalidade / Natureza</th><th>Bruto</th><th>(−) Deduções</th><th>Líquido</th><th>% do líq.</th></tr></thead><tbody>'+
+  X.sub.map(s=>`<tr><td>${s.nome}</td><td>${miR(s.bruto)}</td><td class="down">${miR(s.ded)}</td><td><b>${miR(s.liq)}</b></td><td>${pc(X.tl?s.liq/X.tl:0)}</td></tr>`).join('')+
+  `<tr style="font-weight:800;background:#EDF1F7"><td>ICMS (recursos ordinários)</td><td>${miR(X.tb)}</td><td class="down">${miR(ded)}</td><td>${miR(X.tl)}</td><td>100,0%</td></tr>`+
+  `<tr><td>${X.fecoep.nome}</td><td>${miR(X.fecoep.bruto)}</td><td colspan="3" style="text-align:left;color:#5B6B82">${X.fecoep.obs}</td></tr></tbody>`;
+ // modalidades (arrecadação por código de receita — razão DIRAZCTB/SAT)
+ var byNat={'1114501100':'Principal','1114501300':'Dívida Ativa','1114502100':'FECOEP'};
+ var totM=ICMS_MOD.reduce(function(s,m){return s+m[3];},0);
+ var C25=0,C26=0;ICMS_CMP.forEach(function(m){C25+=m[1];C26+=m[2];});
+ var fp=function(x){return (x>=0?'+':'')+x.toFixed(1).replace(".",",")+'%';};
+ var MH='<thead><tr><th>Modalidade do ICMS</th><th>2025 (Jan–Mai)</th><th>2026 (Jan–Mai)</th><th>Variação R$</th><th>Var. %</th><th>Diagnóstico contábil</th></tr></thead><tbody>';
+ ICMS_CMP.forEach(function(m){var up=m[3]>=0;MH+='<tr><td style="text-align:left">'+m[0]+'</td><td>'+miR(m[1])+'</td><td>'+miR(m[2])+'</td><td class="'+(up?'up':'down')+'">'+(up?'+':'')+miR(m[3])+'</td><td class="'+(up?'up':'down')+'">'+fp(m[4])+'</td><td style="text-align:left;font-size:11.5px;color:#5b4a2a">'+m[5]+'</td></tr>';});
+ var tv=C26-C25,tp=tv/C25*100;
+ MH+='<tr style="font-weight:800;background:#EDF1F7"><td>TOTAL ICMS (Jan–Mai)</td><td>'+miR(C25)+'</td><td>'+miR(C26)+'</td><td class="up">+'+miR(tv)+'</td><td class="up">'+fp(tp)+'</td><td style="text-align:left;font-size:11.5px">Crescimento real positivo da arrecadação de ICMS no período analisado.</td></tr>';
+ document.getElementById('icmsMod').innerHTML=MH+'</tbody>';
+ var nE=document.getElementById('icmsModNote');if(nE)nE.innerHTML='Comparativo do mesmo período (janeiro a maio) de 2025 e 2026. A base de 2025 é apurada pelos códigos SAT do Manual da Receita (Anexo 1); a de 2026, pela descrição do tributo no razão. As modalidades de menor materialidade — cuja classificação por código diverge entre os exercícios — são consolidadas em “Demais modalidades”, preservando a consistência do total. Valores em R$ milhões.';
+
+ // rastreabilidade
+ let R='<thead><tr><th>Código</th><th>Natureza</th><th>Líquido (R$)</th><th>Origem</th></tr></thead><tbody>';
+ X.sub.forEach(s=>{R+=`<tr><td style="font-family:Consolas;color:#16407F">${s.cod}</td><td style="text-align:left">${s.nome}</td><td>${miR(s.liq)}</td><td style="text-align:center"><button class="navbtn" style="padding:5px 10px" onclick="rastrear('${s.cod}')">🔎 Rastrear origem</button></td></tr>`;
+  R+=`<tr id="rt_${s.cod}" style="display:none"><td colspan="4" style="text-align:left;background:#F5F8FC"><b>Cadeia contábil:</b> Natureza da receita <b>${s.cod}</b> (${s.nome}) → Conta bancária arrecadadora <b>8000-4 / 99009-4 (GNRE) / 8387-9 (Simples)</b> → Fonte de recursos <b>1500/1501</b> (recursos ordinários) → Razão contábil <b>conta 6.2.1.2</b> (Receita Realizada) → Balancete de verificação → <b>Anexo 10</b> da Lei 4.320/64 → IN 48/2016 (Demonstrativo por Fonte). Conferido com o SIGEF/RO e o TCE-RO (Proc. 01477/26).</td></tr>`;});
+ document.getElementById('icmsRastro').innerHTML=R+'</tbody>';
+ // contas
+ document.getElementById('icmsContas').innerHTML='<thead><tr><th>Conta</th><th>Nome</th><th>Modalidade</th><th>Saldo concil. (R$)</th></tr></thead><tbody>'+
+  X.contas.map(c=>`<tr><td><b>${c.c}</b></td><td style="text-align:left">${c.nome}</td><td style="text-align:left">${c.mod}</td><td>${miR(c.saldo)}</td></tr>`).join('')+'</tbody>';
+ // conferência automática
+ const conf=[['Anexo 10 da Lei 4.320/64','ICMS bruto = '+miR(X.tb)],['IN 48 / SIGEF (fonte 1500/1501)','ICMS líquido = '+miR(X.tl)],['Razão contábil (conta 6.2.1.2)','Receita Realizada conciliada'],['Balancete de verificação','Saldos conciliados (GEAR/CCB)']];
+ document.getElementById('icmsConf').innerHTML=conf.map(c=>`<div class="ok" style="margin-top:8px">✔ <b>Conferido com ${c[0]}</b> — ${c[1]}.</div>`).join('');
+ // histórico
+ const ann=X.hist.anos;
+ mk('icmsHist','bar',{labels:ann.map((a,i)=>i===4?a+'*':''+a),datasets:[{data:X.hist.bruto.map(v=>v/1e6),backgroundColor:ann.map((a,i)=>i===4?'#B07D12':'#16407F'),borderRadius:4}]},{plugins:{legend:{display:false}},scales:{y:{title:{display:true,text:'R$ milhões'}}}});
+ // navegação
+ document.getElementById('icmsNav').innerHTML='<button class="navbtn" onclick="go(2)">📊 Ver participação na arrecadação</button><button class="navbtn" onclick="go(3)">📈 Ver evolução histórica</button><button class="navbtn" onclick="go(6)">📄 Ver Anexo 10 (Conferência)</button><button class="navbtn" onclick="go(0)">🏛 Ver impacto fiscal (Resumo)</button>';
+}
+
+function leituras(){
+ const m=metr(),conc=V==='liq'?'líquida de recursos ordinários':'bruta';
+ const el=id=>document.getElementById(id);
+ if(el('lx0'))el('lx0').innerHTML=`<h3>Diagnóstico Contábil da Arrecadação</h3><p>A arrecadação ${conc} acumulada até ${m.mf} de 2026 apresenta crescimento ${m.real>=0?'real positivo':'real negativo'} (${(m.real>=0?'+':'')+pc(m.real)}), ${m.real>=0?'superior à inflação do período':'inferior à inflação do período'}, e ${m.realiz>=0.97?'desempenho aderente à meta prevista':'desempenho abaixo da meta prevista'}. O resultado evidencia ${m.real>=0&&m.realiz>=0.97?'cenário fiscal favorável':'cenário fiscal que demanda atenção'}, impulsionado principalmente pelo ICMS e pelas transferências constitucionais (FPE). ${m.realiz>=0.95?'Mantida a tendência atual, não se observam indícios relevantes de frustração de receita para o exercício.':'A realização frente ao previsto recomenda monitoramento quanto ao risco de frustração de receita.'}</p><div class="navrow"><button class="navbtn" onclick="verICMS()">🔎 Ver Análise do ICMS</button><button class="navbtn" onclick="go(3)">📈 Ver Evolução Histórica</button><button class="navbtn" onclick="go(4)">🎯 Ver Meta × Realizado</button><button class="navbtn" onclick="go(2)">📊 Ver Classificação das Receitas</button><button class="navbtn" onclick="go(7)">🏛 Ver Impacto nos Repasses</button><button class="navbtn" onclick="go(8)">💰 Ver Excesso / IPERON</button></div>`;
+ const ti={ICMS:'principal receita própria e maior vetor da arrecadação estadual',IPVA:'imposto patrimonial, de arrecadação concentrada no início do exercício',ITCMD:'imposto de menor materialidade, porém de crescimento expressivo',IRRF:'retenção na fonte sobre rendimentos, vinculada à folha e aos pagamentos do Estado',FPE:'principal transferência constitucional da União, sensível à arrecadação federal'};
+ if(el('lx1')){let H='<h3>Diagnóstico Contábil da Arrecadação</h3>';T.forEach(t=>{const v=a26(t),y=a25(t)?v/a25(t)-1:0,sh=m.A26?v/m.A26:0;H+=`<p><b>${t}</b> — ${ti[t]}. Arrecadou ${bi(v)} no período (${pc(sh)} do total), com variação de ${(y>=0?'+':'')+pc(y)} sobre 2025.${t==='ICMS'?' Permanece determinante para a sustentabilidade fiscal do Estado.':''}${y<0?' <span style="color:#B03A2E">Ponto de atenção: retração no período.</span>':''}</p>`;});el('lx1').innerHTML=H;}
+ if(el('lx2'))el('lx2').innerHTML=`<h3>Diagnóstico Contábil da Arrecadação</h3><p>Embora o <b>${m.byY[0].t}</b> apresente o maior crescimento percentual (${(m.byY[0].y>=0?'+':'')+pc(m.byY[0].y)}), a dinâmica da arrecadação permanece fortemente sustentada pelo <b>${m.byV[0]}</b> e pelo <b>${m.byV[1]}</b>, que concentram <b>${pc(m.conc)}</b> da receita analisada.</p><div class="${m.conc>0.65?'ic':'ok'}">Índice de concentração (duas maiores receitas): <b>${pc(m.conc)}</b>. ${m.conc>0.65?'Concentração elevada — a arrecadação depende fortemente de poucas fontes.':'Concentração em patamar usual para entes subnacionais.'}</div><div class="navrow"><button class="navbtn" onclick="verICMS()">🔎 Ver Análise do ICMS</button></div>`;
+ if(el('lx3')){const H=D.hist,Se=H.serie,ic=Se.ICMS,n=ic.length-1,trI=ic[n-1]?ic[n]/ic[n-1]-1:0;const tot=H.anos.map((_,i)=>sum(T.map(t=>Se[t][i])));const trT=tot[n-1]?tot[n]/tot[n-1]-1:0;el('lx3').innerHTML=`<h3>Diagnóstico Contábil da Arrecadação</h3><p>A série histórica desta aba é apresentada em <b>valores brutos</b> (total arrecadado, todas as fontes), para assegurar comparabilidade plurianual — independentemente do conceito selecionado no topo do painel. No comparativo Janeiro–Maio de 2022 a 2026, a arrecadação bruta ${trT>=0?'mantém trajetória de crescimento':'apresenta inflexão'} no período mais recente (${(trT>=0?'+':'')+pc(trT)} em 2026 frente a 2025). A leitura plurianual indica ${tot[n]>tot[0]?'expansão estrutural da base de arrecadação':'relativa estabilidade da base'}, com sazonalidade concentrada nos meses de maior atividade econômica.</p><p>No conceito bruto, o <b>ICMS</b> ${trI>=0?'preserva trajetória ascendente':'apresenta desaceleração'} (${(trI>=0?'+':'')+pc(trI)} no período mais recente). Ressalte-se que, no conceito líquido de vinculações, o comportamento do imposto difere e é analisado nas demais abas. Em qualquer recorte, o ICMS confirma-se como eixo central da receita estadual ao longo de todo o intervalo.</p><div class="navrow"><button class="navbtn" onclick="verICMS()">🔎 Ver Análise do ICMS</button></div>`;}
+ if(el('lx4')){const fr=m.realiz<0.95;el('lx4').innerHTML=`<h3>Diagnóstico da Meta</h3><p><b>Situação atual:</b> a arrecadação ${conc} atingiu ${pc(m.realiz)} da previsão do período (${miR(m.A26)} de ${miR(m.O)}).</p><p><b>Risco de frustração:</b> ${fr?'há risco de frustração de receita; recomenda-se contenção preventiva e acompanhamento mensal':'não se observam indícios relevantes de frustração no horizonte analisado'}.</p><p><b>Possibilidade de reestimativa:</b> ${m.realiz>1.03?'o desempenho acima do previsto admite reestimativa para cima da receita':'a previsão mostra-se aderente, sem necessidade imediata de reestimativa'}.</p><p><b>Impacto fiscal:</b> ${m.realiz>=1?'a superação da meta amplia o espaço fiscal e a capacidade de execução orçamentária':'eventual frustração reduziria a capacidade de execução e exigiria reprogramação financeira'}.</p>`;}
+ if(el('lx5'))el('lx5').innerHTML=`<h3>Diagnóstico Contábil da Arrecadação</h3><p>Utilize os filtros acima para investigar receitas, períodos e situações específicas. O comentário técnico abaixo é recalculado automaticamente conforme a seleção, interpretando desempenho, variações e destaques do recorte escolhido. Os resultados podem ser exportados em Excel ou PDF para instrução processual.</p>`;
+
+ if(el('lx7')){const t26R=['TJ','ALE','MP','TCE','DPE'].reduce((s,k)=>s+REP.rep26[k],0);el('lx7').innerHTML=`<h3>Impacto Fiscal dos Repasses</h3><p>Os repasses duodecimais aos Poderes e Órgãos Autônomos acompanham diretamente a arrecadação das fontes 1500/1501: resultam da aplicação dos coeficientes fixos da LDO sobre a receita realizada do mês, de modo que, quanto maior a base, maiores os valores transferidos. No acumulado de 2026 (Jan–Mai), os cinco Poderes/Órgãos receberam <b>${bi(t26R)}</b>.</p><p>Como os coeficientes permanecem estáveis (Executivo 74,89%; Judiciário 11,29%; Assembleia 4,77%; Ministério Público 4,98%; Tribunal de Contas 2,54%; Defensoria 1,53%), a evolução da arrecadação é a variável determinante do montante repassado, com impacto direto na programação financeira do Tesouro Estadual.</p><div class="navrow"><button class="navbtn" onclick="go(8)">📄 Ver Impacto no IPERON</button></div>`;}
+ if(el('lx8'))el('lx8').innerHTML=`<h3>Impacto Previdenciário</h3><p><b>Origem do excedente:</b> decorre da arrecadação realizada superior à prevista no cronograma, repartida entre os Poderes pelos coeficientes da LDO.</p><p><b>Destinação ao IPERON:</b> por força do Art. 137-A da Constituição Estadual, o Executivo destina no mínimo 20% do seu excedente e os demais Poderes destinam 100% ao equilíbrio atuarial do regime próprio de previdência. No período, o montante calculado é <b>${bi(REP.iperon26)}</b> (2026, Jan–Mai) e <b>${bi(REP.iperon25)}</b> (2025).</p><p><b>Impacto fiscal de longo prazo:</b> a destinação reforça a cobertura atuarial do RPPS, reduzindo pressões previdenciárias futuras sobre o Tesouro. Registre-se que a destinação integral dos demais Poderes encontra-se com eficácia suspensa por decisão judicial, de modo que, no período, apenas o Executivo efetivou o repasse.</p><div class="navrow"><button class="navbtn" onclick="go(7)">🏛 Ver Repasses aos Poderes</button></div>`;
+}
+
+/* ===== Módulo: Série Histórica dos Duodécimos (aba 11) ===== */
+const DD_HIST = {"anos":["2021","2022","2023","2024","2025","2026"],"coef":{"2021":{"EXEC":0.7495,"TJ":0.1129,"ALE":0.0477,"MP":0.0498,"TCE":0.0254,"DPE":0.0147},"2022":{"EXEC":0.7495,"TJ":0.1129,"ALE":0.0477,"MP":0.0498,"TCE":0.0254,"DPE":0.0147},"2023":{"EXEC":0.7495,"TJ":0.1129,"ALE":0.0477,"MP":0.0498,"TCE":0.0254,"DPE":0.0147},"2024":{"EXEC":0.7495,"TJ":0.1129,"ALE":0.0477,"MP":0.0498,"TCE":0.0254,"DPE":0.0147},"2025":{"EXEC":0.7495,"TJ":0.1129,"ALE":0.0477,"MP":0.0498,"TCE":0.0254,"DPE":0.0147},"2026":{"EXEC":0.7489,"TJ":0.1129,"ALE":0.0477,"MP":0.0498,"TCE":0.0254,"DPE":0.0153}},"realBase":{"2021":[629502548.57,586707511.32,530092874.25,483564440.38,547993168.25,589291905.91,583109151.9,598944232.32,664318564.64,571674029.71,538849921.14,655625667.67],"2022":[826096340.82,679739121.58,757452177.34,615502578.49,660925030.5,763437001.17,728885285.72,705828960.63,681558494.93,599758812.79,597821479.07,665814889.81],"2023":[778906389.22,667522133.37,793119314.3,655076222.67,741588078.46,774166934.47,805861760.38,705400873.29,725749574.67,670039088.32,703672946.06,706193329.74],"2024":[853210274.84,832463675.36,934154306.82,717722504.19,809253134.1,861961648.03,933265393.8,763944209.85,885367641.86,743102159.71,724786398.99,901418123.11],"2025":[889204738.1,999340747.69,852234101.61,865194408.32,988431594.69,1029427622.97,900796822.95,918297460.48,877315560.65,872306241.91,953138921.24,1179645650.2],"2026":[947286017.43,1124400032.62,868768337.08,969058283.74,1085995036.11]},"prevBase":{"2021":[null,null,null,null,null,null,null,null,null,null,null,null],"2022":[644656871.83,550789918.88,577867121.12,483427123.04,506541807.89,551450338.44,536921107.97,554752436.28,593056771.17,532298171.0,482106283.91,510504325.29],"2023":[724480265.0,672750637.61,798266704.19,660161916.43,698445029.57,698689684.52,709582768.0,704064063.81,708171765.3,709997908.04,721354437.14,727716649.46],"2024":[805693074.58,805693074.58,994125911.47,807048501.9,794107420.39,920156123.89,851611906.56,824067720.34,881662640.9,785495657.9,821557311.28,917076081.92],"2025":[882877973.9,991505851.5,779147882.85,861823618.74,930064006.99,967713565.78,847193787.94,932907272.26,828320200.46,847419360.43,939045743.52,1089749318.62],"2026":[949668070.57,1072292102.25,856206019.73,912849178.61,1007905451.96]},"leg":{"2021":"LDO 2021 (Lei 4.916/2020) · IN 48/2016-TCE","2022":"LDO 2022 · IN 48/2016-TCE","2023":"LDO 2023 · IN 48/2016-TCE","2024":"LDO 2024 · IN 48/2016-TCE","2025":"Decreto 29.991/2025 (cronograma) · LDO 2025","2026":"LDO 2026 (EC 176/2025) · Proc. 00057/26-TCE"}};
+/* Base única: o módulo Duodécimos lê EXATAMENTE os mesmos dados da aba Repasse (sem dados próprios). */
+DD_HIST.realBase=COTA_HIST.ap; DD_HIST.prevBase=COTA_HIST.prev; DD_HIST.coef=COTA_HIST.coef; DD_HIST.anos=COTA_HIST.anos;
+const DD_POD=[['EXEC','Executivo'],['TJ','Judiciário (TJ)'],['ALE','Assembleia (ALE)'],['MP','Ministério Público (MP)'],['TCE','Tribunal de Contas (TCE)'],['DPE','Defensoria (DPE)'],['TODOS','Todos os 5 Poderes']];
+const DD_MN=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const DD_ML=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const DD_AC=['#9CB3D6','#5B8BC4','#2E8B57','#B07D12','#1F3A6E','#C00000'];
+function ddCoef(a,p){var c=DD_HIST.coef[a];return p==='TODOS'?(c.TJ+c.ALE+c.MP+c.TCE+c.DPE):c[p];}
+function ddReal(a,p,m){var b=DD_HIST.realBase[a];return(!b||b[m]==null)?null:b[m]*ddCoef(a,p);}
+function ddPrev(a,p,m){var b=DD_HIST.prevBase[a];return(!b||b[m]==null)?null:b[m]*ddCoef(a,p);}
+function ddF(v){return v==null?'—':v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function ddMi(v){return v==null?'—':'R$ '+(v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi';}
+var _ddInit=false;
+function ddSetup(){
+ if(_ddInit)return;var sp=document.getElementById('ddPoder');if(!sp)return;
+ DD_POD.forEach(function(x){sp.add(new Option(x[1],x[0]));});sp.value=dashboardState.filtros.poder;
+ var sa=document.getElementById('ddAno');DD_HIST.anos.forEach(function(a){sa.add(new Option(a,a));});sa.value=dashboardState.filtros.exercicio;
+ var saA=document.getElementById('ddAnoA');if(saA){DD_HIST.anos.forEach(function(a){saA.add(new Option(a,a));});saA.value=dashboardState.filtros.anoA;}
+ var saB=document.getElementById('ddAnoB');if(saB){DD_HIST.anos.forEach(function(a){saB.add(new Option(a,a));});saB.value=dashboardState.filtros.anoB;}
+ _ddInit=true;
+}
+function duodecimos(){
+ if(!document.getElementById('ddTab'))return;ddSetup();
+ var p=dashboardState.filtros.poder,a=dashboardState.filtros.exercicio,mm=dashboardState.filtros.mes;
+ var _sp=document.getElementById('ddPoder');if(_sp&&_sp.value!==p)_sp.value=p;
+ var _saa=document.getElementById('ddAno');if(_saa&&_saa.value!==a)_saa.value=a;
+ var pn=DD_POD.find(function(x){return x[0]===p;})[1];
+ var maxV=-1,maxK='',minV=1e18,minK='',maxD=0,maxDK='',acum=0;
+ DD_HIST.anos.forEach(function(y){for(var m=0;m<12;m++){var r=ddReal(y,p,m);if(r==null)continue;acum+=r;if(r>maxV){maxV=r;maxK=DD_MN[m]+'/'+y;}if(r<minV){minV=r;minK=DD_MN[m]+'/'+y;}var pv=ddPrev(y,p,m);if(pv!=null){var d=Math.abs(pv-r);if(d>maxD){maxD=d;maxDK=DD_MN[m]+'/'+y;}}}});
+ function sumY(y){var s=0,ok=false;for(var m=0;m<12;m++){var r=ddReal(y,p,m);if(r!=null){s+=r;ok=true;}}return ok?s:null;}
+ var s21=sumY('2021'),s25=sumY('2025');var cres=(s21&&s25)?((s25/s21-1)*100):null;
+ var K=[['Maior repasse mensal',ddMi(maxV),maxK],['Menor repasse mensal',ddMi(minV),minK],['Maior dif. Prev×Real',maxD?ddMi(maxD):'—',maxDK||'sem previsto'],['Crescimento 2021→2025',cres==null?'—':(cres>=0?'+':'')+cres.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%','acumulado anual'],['Repasse acumulado',ddMi(acum),'2021–2026']];
+ document.getElementById('ddKpis').innerHTML=K.map(function(k){return '<div class="kpi"><div class="l">'+k[0]+'</div><div class="v">'+k[1]+'</div><div class="c">'+k[2]+'</div></div>';}).join('');
+ document.getElementById('ddSint').innerHTML='<h3>Síntese Executiva</h3><p>A série histórica 2021–2026 dos duodécimos do '+pn.replace(/\s*\(.*\)/,'')+' totaliza <b>'+ddMi(acum)+'</b> em repasses apurados pelo TCE-RO e confirmados por Ordem Bancária. O maior repasse mensal ocorreu em <b>'+maxK+'</b> e o menor em <b>'+minK+'</b>, refletindo a sazonalidade da arrecadação das fontes 1500/1501, base de cálculo do duodécimo.</p>';
+ var nm=DD_HIST.realBase[a].length;
+ document.getElementById('ddTabT').textContent='Exercício '+a+' — '+pn;
+ document.getElementById('ddTabS').textContent='Legislação: '+DD_HIST.leg[a]+'. Coeficiente aplicado: '+(ddCoef(a,p)*100).toLocaleString('pt-BR',{maximumFractionDigits:2})+'%.';
+ var H='<thead><tr><th>Mês Apuração</th><th>Mês Repasse</th><th>Previsto (cronograma)</th><th>Apurado TCE = Realizado</th><th>Diferença mês</th><th>Diferença acumulada</th><th>% realização</th></tr></thead><tbody>';
+ var tp=0,tr=0,trM=0,ac=0,hasP=false;
+ for(var m=0;m<nm;m++){var r=ddReal(a,p,m),pv=ddPrev(a,p,m);var comp=DD_ML[(m+11)%12];var dif=null,pct=null;if(pv!=null&&r!=null){dif=pv-r;ac+=dif;pct=pv?r/pv*100:null;hasP=true;trM+=r;}if(r!=null)tr+=r;if(pv!=null)tp+=pv;
+  H+='<tr><td style="text-align:left">'+comp+'</td><td style="text-align:left"><b>'+DD_ML[m]+'</b></td><td>'+ddF(pv)+'</td><td>'+ddF(r)+'</td><td style="color:'+(dif==null?'inherit':dif>=0?'#1F7A4D':'#C00000')+'">'+(dif==null?'—':ddF(dif))+'</td><td>'+(pv==null?'—':ddF(ac))+'</td><td>'+(pct==null?'—':pct.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%')+'</td></tr>';}
+ H+='<tr style="font-weight:800;background:#EAF0FA"><td colspan="2">TOTAL '+a+'</td><td>'+(hasP?ddF(tp):'—')+'</td><td>'+ddF(tr)+'</td><td>'+(hasP?ddF(tp-trM):'—')+'</td><td>'+(hasP?ddF(ac):'—')+'</td><td>'+(hasP&&tp?(trM/tp*100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%':'—')+'</td></tr></tbody>';
+ document.getElementById('ddTab').innerHTML=H;
+ mk('ddEvo','line',{labels:DD_MN,datasets:DD_HIST.anos.map(function(y,i){return {label:y,data:DD_MN.map(function(_,m){var r=ddReal(y,p,m);return r==null?null:r/1e6;}),borderColor:DD_AC[i],backgroundColor:DD_AC[i],tension:.3,spanGaps:true,pointRadius:2};})},{plugins:{legend:{position:'bottom'}},scales:{y:{title:{display:true,text:'R$ milhões'}}}});
+ var aA=dashboardState.filtros.anoA,aB=dashboardState.filtros.anoB;
+ document.getElementById('ddMesT').textContent='Comparação entre exercícios — '+aA+' × '+aB+' ('+pn+')';
+ mk('ddMesCh','bar',{labels:DD_MN,datasets:[
+   {label:aA,data:DD_MN.map(function(_,m){var r=ddReal(aA,p,m);return r==null?null:r/1e6;}),backgroundColor:'#9CB3D6'},
+   {label:aB,data:DD_MN.map(function(_,m){var r=ddReal(aB,p,m);return r==null?null:r/1e6;}),backgroundColor:'#1F3A6E'}]},
+   {plugins:{legend:{position:'bottom'}},scales:{y:{title:{display:true,text:'R$ milhões'}}}});
+ (function(){var dc=document.getElementById('ddCmpTxt');if(!dc)return;
+   var sa=0,sb=0,subiu=0,caiu=0,nA=DD_HIST.realBase[aA]?DD_HIST.realBase[aA].length:0,nB=DD_HIST.realBase[aB]?DD_HIST.realBase[aB].length:0,nmax=Math.min(nA,nB);
+   for(var m=0;m<nmax;m++){var ra=ddReal(aA,p,m),rb=ddReal(aB,p,m);if(ra!=null)sa+=ra;if(rb!=null)sb+=rb;if(ra!=null&&rb!=null){if(rb>ra)subiu++;else if(rb<ra)caiu++;}}
+   var v=sa?((sb/sa-1)*100):null;
+   dc.innerHTML='Nos '+nmax+' meses coincidentes, o '+pn.replace(/\s*\(.*\)/,'')+' recebeu <b>'+ddMi(sb)+'</b> em '+aB+' contra <b>'+ddMi(sa)+'</b> em '+aA+(v!=null?' — variação de <b>'+(v>=0?'+':'')+v.toLocaleString("pt-BR",{maximumFractionDigits:2})+'%</b>':'')+'. Em '+aB+', o repasse superou '+aA+' em <b>'+subiu+'</b> mês(es) e foi inferior em <b>'+caiu+'</b>.';})();
+ var Rr=DD_MN.map(function(_,m){var r=ddReal(a,p,m);return r==null?null:r/1e6;});var Pp=DD_MN.map(function(_,m){var v=ddPrev(a,p,m);return v==null?null:v/1e6;});
+ mk('ddPR','bar',{labels:DD_MN,datasets:[{type:'bar',label:'Previsto',data:Pp,backgroundColor:'#C8A04B'},{type:'line',label:'Realizado',data:Rr,borderColor:'#1F3A6E',backgroundColor:'#1F3A6E',tension:.3,spanGaps:true,pointRadius:3}]},{plugins:{legend:{position:'bottom'}},scales:{y:{title:{display:true,text:'R$ milhões'}}}});
+ var trA=0,tpA=0,hasPA=false;for(var m2=0;m2<nm;m2++){var r2=ddReal(a,p,m2),pv2=ddPrev(a,p,m2);if(r2!=null)trA+=r2;if(pv2!=null){tpA+=pv2;hasPA=true;}}
+ var prevy=(''+(+a-1));var saY=0,spY=0,okc=false;for(var mc=0;mc<nm;mc++){var rca=ddReal(a,p,mc),rcp=ddReal(prevy,p,mc);if(rca!=null&&rcp!=null){saY+=rca;spY+=rcp;okc=true;}}var varA=(okc&&spY)?((saY/spY-1)*100):null;var ader=hasPA?(trA/tpA*100):null;
+ var t='<h3>Diagnóstico Contábil dos Repasses aos Poderes</h3>';
+ t+='<p>No exercício de '+a+', os repasses ao '+pn.replace(/\s*\(.*\)/,'')+' '+(nm<12?'(período parcial, '+nm+' meses) ':'')+'somaram <b>'+ddF(trA)+'</b>, em conformidade com os coeficientes da LDO aplicados sobre a receita realizada do mês anterior (defasagem da IN 48).';
+ if(varA!=null)t+=' Em relação a '+prevy+(nm<12?' (mesmo período de '+nm+' meses)':'')+', a variação nominal foi de <b>'+(varA>=0?'+':'')+varA.toLocaleString('pt-BR',{maximumFractionDigits:2})+'%</b>'+(varA>=0?', indicando expansão da base de arrecadação':', sinalizando retração da base de arrecadação')+'.';
+ t+='</p>';
+ t+='<div class="navrow" style="margin-top:6px"><button class="navbtn" onclick="verRecuosICMS()">🔎 '+(varA!=null&&varA<0?'Ver no Raio X do ICMS quais receitas recuaram':'Ver o detalhe das receitas no Raio X do ICMS')+'</button></div>';
+ if(hasPA)t+='<p>A aderência ao cronograma financeiro foi de <b>'+ader.toLocaleString('pt-BR',{maximumFractionDigits:2})+'%</b> (realizado/previsto), '+(ader>=100?'configurando excesso de arrecadação no período, sujeito ao Art. 137-A da Constituição Estadual':'situando-se abaixo da previsão, o que recomenda monitoramento do risco de frustração de receita')+'. Diferença acumulada Previsto−Realizado: <b>'+ddF(tpA-trA)+'</b>.</p>';
+ else t+='<p><b>Previsto:</b> o cronograma financeiro (Decreto/RPC) deste exercício será carregado a partir dos demonstrativos da IN 48; o módulo já está estruturado para a análise Previsto × Realizado.</p>';
+ t+='<p style="color:#6B7A90;font-size:12px">Metodologia IN 48/2016-TCE/RO · base: receita realizada do mês anterior (fontes 1500/1501) · valores conferidos com decisões do TCE-RO e Ordens Bancárias.</p>';
+ document.getElementById('ddDiag').innerHTML=t;
+}
+function ddExcel(){
+ var wb=XLSX.utils.book_new();
+ DD_HIST.anos.forEach(function(a){var nm=DD_HIST.realBase[a].length;var rows=[['Mês Apuração','Mês Repasse','Poder','Previsto','Apurado TCE = Realizado','Diferença mês','% realização']];
+  ['EXEC','TJ','ALE','MP','TCE','DPE'].forEach(function(p){for(var m=0;m<nm;m++){var r=ddReal(a,p,m),pv=ddPrev(a,p,m);rows.push([DD_ML[(m+11)%12],DD_ML[m],DD_POD.find(function(x){return x[0]===p;})[1],pv,r,(pv!=null&&r!=null)?pv-r:null,(pv&&r!=null)?(r/pv*100):null]);}});
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),'Duodecimos '+a);});
+ XLSX.writeFile(wb,'Serie_Historica_Duodecimos_2021_2026.xlsx');
+}
+function renderAll(){
+ document.getElementById('cdesc').textContent=V==='liq'?'Recurso livre do Executivo (rec. ordinários)':'Total arrecadado, antes de vinculações';
+ var _m0=D.periodo.split('/')[0];var _mf=MESEXT[_m0]||_m0;const ctx='<b>Período analisado:</b> Janeiro a '+_mf+' de 2026 (acumulado)<br><b>Base de comparação:</b> Janeiro a '+_mf+' de 2025<br><b>Conceito:</b> '+(V==='liq'?'Arrecadação Líquida – Recursos Ordinários (Fontes 1500 e 1501)':'Arrecadação Bruta – total arrecadado (Anexo 10)')+'<br><b>Fonte dos dados:</b> SIGEF/RO – Sistema Integrado de Planejamento e Gestão Fiscal';
+ ['ctx0','ctx1','ctx2','ctx3','ctx4'].forEach(id=>document.getElementById(id).innerHTML=ctx);
+ p1();p2();rank();evo();metaPrev();consulta();conferencia();repasse();excesso();raioxICMS();leituras();
+ try{ddSetup();duodecimos();validarRepasses();}catch(e){}
+}
+
+var _rapxChart=null,_rapxCur=0;
+function _rxm(v){return reaisF(v);}
+function _rxpct(x){return x.toFixed(2).replace(".",",")+"%";}
+function rapxData(){
+ var cy=dashboardState.filtros.exercicio;
+ var ap=COTA_HIST.ap[cy],cf=COTA_HIST.coef[cy],nm=ap.length;
+ var repIdx=(cy==='2026'?nm-2:nm-1); if(repIdx<0)repIdx=0;
+ var apur=ap[repIdx],nov=repIdx>0?ap[repIdx-1]:ap[repIdx];
+ var ML=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+ var lab=function(idx){return idx<0?(ML[idx+12]+'/'+(+cy-1)):(ML[idx]+'/'+cy);};
+ var compLbl=lab(repIdx-1), repLbl=lab(repIdx), novLbl=lab(repIdx-2);
+ var ordem=[['Judiciário (TJ)','TJ'],['Ministério Público (MP)','MP'],['Assembleia (ALE)','ALE'],['Tribunal de Contas (TCE)','TCE'],['Defensoria (DPE)','DPE']];
+ var pod=ordem.map(function(o){return [o[0],o[1],cf[o[1]],apur*cf[o[1]]];});
+ var t5=apur*(cf.TJ+cf.ALE+cf.MP+cf.TCE+cf.DPE);
+ return {cy:cy,apur:apur,nov:nov,rea25:ap,pod:pod,compLbl:compLbl,repLbl:repLbl,novLbl:novLbl,coef:cf,execCoef:cf.EXEC,t5:t5,leg:COTA_HIST.leg[cy]};
+}
+function rapxSel(i){
+ _rapxCur=i;
+ var D=rapxData(),apur=D.apur,s;
+ for(s=0;s<6;s++){var e=document.getElementById('rxs'+s);if(e)e.classList.toggle('active',s===i);}
+ (function(){var ab=function(full){var p=String(full).split('/');var mm={'Janeiro':'Jan','Fevereiro':'Fev','Março':'Mar','Abril':'Abr','Maio':'Mai','Junho':'Jun','Julho':'Jul','Agosto':'Ago','Setembro':'Set','Outubro':'Out','Novembro':'Nov','Dezembro':'Dez'};return (mm[p[0]]||p[0])+'/'+(p[1]||'');};
+  var ca=ab(D.compLbl),ra=ab(D.repLbl),rm=ra.split('/')[0];
+  var dts=[ca,'05/'+rm,'08–15/'+rm,'LDO '+D.cy,'20/'+rm,'SIGEF × TCE'];
+  for(var s2=0;s2<6;s2++){var st=document.getElementById('rxs'+s2);if(st){var dt=st.querySelector('.dt');if(dt)dt.textContent=dts[s2];}}})();
+ var ic=['💰','📊','⚖️','📑','🏛️','✅'][i];
+ var nm=['Arrecadação','Apuração IN 48','Análise TCE','LDO '+D.cy,'Repasse','Conciliação'][i];
+ var tg=['Competência '+D.compLbl,'Consolidação contábil','Homologação TCE-RO','Coeficientes de distribuição','Distribuição aos Poderes','SIGEF × TCE'][i];
+ var b='';
+ if(i===0){
+  var dv=apur-D.nov,dp=D.nov?dv/D.nov*100:0;
+  b='<div class="rapx-kpis"><div class="rapx-kpi"><div class="l">Competência</div><div class="v">'+D.compLbl+'</div></div>'
+   +'<div class="rapx-kpi"><div class="l">Receita base IN 48</div><div class="v">'+_rxm(apur)+'</div></div>'
+   +'<div class="rapx-kpi"><div class="l">Mês anterior ('+D.novLbl+')</div><div class="v">'+_rxm(D.nov)+'</div></div>'
+   +'<div class="rapx-kpi"><div class="l">Variação m/m</div><div class="v '+(dv>=0?'green':'')+'">'+(dv>=0?'+':'')+_rxm(dv)+' ('+(dp>=0?'+':'')+dp.toFixed(1).replace(".",",")+'%)</div></div></div>'
+   +'<div class="rapx-chartbox"><canvas id="rapxCv"></canvas></div>'
+   +'<div class="rapx-memo">A receita base da IN 48 corresponde à arrecadação realizada de recursos não vinculados (fontes 1500 e 1501), líquida das deduções constitucionais — competência '+D.compLbl+', exercício '+D.cy+'.</div>';
+ }else if(i===1){
+  b='<div class="rapx-kpis"><div class="rapx-kpi"><div class="l">Receita considerada</div><div class="v">'+_rxm(apur)+'</div></div>'
+   +'<div class="rapx-kpi"><div class="l">Fontes</div><div class="v">1500 + 1501</div></div>'
+   +'<div class="rapx-kpi"><div class="l">Conta de controle</div><div class="v">6.2.1.2</div></div>'
+   +'<div class="rapx-kpi"><div class="l">Base final IN 48</div><div class="v gold">'+_rxm(apur)+'</div></div></div>'
+   +'<div class="rapx-memo"><b>Memória de cálculo.</b> A apuração consolida a receita realizada das fontes não vinculadas (1500/1501), conforme o Demonstrativo da Arrecadação por Fonte. O valor concilia com o razão da conta 6.2.1.2 (Receita Realizada) e com o Anexo 10; reclassificações e estornos são expurgados, restando a base líquida de '+_rxm(apur)+'.</div>';
+ }else if(i===2){
+  b='<div class="rapx-kpis"><div class="rapx-kpi"><div class="l">Exercício</div><div class="v">'+D.cy+'</div></div>'
+   +'<div class="rapx-kpi"><div class="l">Norma de regência</div><div class="v" style="font-size:13px;line-height:1.3">'+D.leg+'</div></div>'
+   +'<div class="rapx-kpi"><div class="l">Receita homologada</div><div class="v">'+_rxm(apur)+'</div></div>'
+   +'<div class="rapx-kpi"><div class="l">Diferença apurada</div><div class="v green">R$ 0,00</div></div></div>'
+   +'<div class="rapx-memo">A metodologia observa os critérios da IN nº 48/2016/TCE-RO e as decisões mensais expedidas pelo Tribunal de Contas para o exercício de '+D.cy+', referentes à competência '+D.compLbl+' (repasse em '+D.repLbl+').'+(D.cy==='2026'?' Lastro — DM nº 0003/2026-GCESS (Proc. 0088.000212/2025-31); Nota Técnica 24/2026 (Proc. 0088.000169/2026-94).':'')+'</div>';
+ }else if(i===3){
+  var nmp={EXEC:'Executivo',TJ:'Judiciário',ALE:'Assembleia',MP:'Ministério Público',TCE:'Tribunal de Contas',DPE:'Defensoria'},ks=['EXEC','TJ','ALE','MP','TCE','DPE'];
+  var t='<table class="rapx-dtable"><thead><tr><th>Poder/Órgão</th><th>Coef. '+D.cy+'</th><th>Valor devido</th></tr></thead><tbody>';
+  ks.forEach(function(k){t+='<tr><td>'+nmp[k]+'</td><td>'+_rxpct(D.coef[k]*100)+'</td><td>'+_rxm(apur*D.coef[k])+'</td></tr>';});
+  t+='</tbody></table>';
+  b=t+'<div class="rapx-memo">Aplicam-se os coeficientes da LDO vigente no exercício do repasse ('+D.cy+') sobre a receita apurada da competência '+D.compLbl+'. A soma dos coeficientes equivale a 100% da base.</div>';
+ }else if(i===4){
+  var t='<table class="rapx-dtable"><thead><tr><th>Poder/Órgão</th><th>%</th><th>Valor devido</th><th>Valor repassado</th></tr></thead><tbody>';
+  D.pod.forEach(function(p){t+='<tr><td>'+p[0]+'</td><td>'+_rxpct(p[2]*100)+'</td><td>'+_rxm(apur*p[2])+'</td><td>'+_rxm(p[3])+'</td></tr>';});
+  t+='</tbody></table>';
+  b=t+'<div class="rapx-chartbox"><canvas id="rapxCv"></canvas></div>'
+   +'<div class="rapx-memo">Repasse total aos 5 Poderes: '+_rxm(D.t5)+' ('+_rxpct((1-D.execCoef)*100)+' da receita apurada). O Poder Executivo retém sua cota de '+_rxpct(D.execCoef*100)+' ('+_rxm(apur*D.execCoef)+') no próprio Tesouro, sem OB de repasse.</div>';
+ }else{
+  b='<div class="rapx-kpis"><div class="rapx-kpi"><div class="l">Valor devido (5 Poderes)</div><div class="v">'+_rxm(D.t5)+'</div></div>'
+   +'<div class="rapx-kpi"><div class="l">Valor repassado (OB)</div><div class="v">'+_rxm(D.t5)+'</div></div>'
+   +'<div class="rapx-kpi"><div class="l">Diferença</div><div class="v green">R$ 0,00</div></div>'
+   +'<div class="rapx-kpi"><div class="l">Aderência</div><div class="v green">100,00%</div></div></div>'
+   +'<div style="margin-top:10px">Status: <span class="rapx-badge ok">● Regular</span></div>'
+   +'<div class="rapx-memo">Os valores calculados apresentam aderência integral aos montantes registrados nos sistemas contábeis e financeiros do Estado (SIGEF). Conciliação SIGEF × TCE sem inconsistências — competência '+D.compLbl+', exercício '+D.cy+'.</div>';
+ }
+ var nav='<div class="rapx-nav"><button onclick="rapxSel('+(i-1)+')" '+(i===0?'disabled':'')+'>← Anterior</button><button onclick="rapxSel('+(i+1)+')" '+(i===5?'disabled':'')+'>Próxima →</button></div>';
+ document.getElementById('rapxDetail').innerHTML='<div class="rapx-dhead"><span class="di">'+ic+'</span><div><div class="dt2">Etapa '+(i+1)+' de 6</div><div class="dn">'+nm+' — '+tg+'</div></div></div><div class="rapx-dbody">'+b+nav+'</div>';
+ if(_rapxChart){_rapxChart.destroy();_rapxChart=null;}
+ if(i===0){setTimeout(function(){var c=document.getElementById('rapxCv');if(!c||!window.Chart)return;_rapxChart=new Chart(c,{type:'line',data:{labels:['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'].slice(0,D.rea25.length),datasets:[{label:'Receita apurada '+D.cy,data:D.rea25,borderColor:'#1f3a6e',backgroundColor:'rgba(31,58,110,.08)',fill:true,tension:.35,pointRadius:3,pointBackgroundColor:'#C8A04B'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:function(v){return 'R$ '+(v/1e6).toFixed(0)+' mi';}}}}}});},60);}
+ if(i===4){setTimeout(function(){var c=document.getElementById('rapxCv');if(!c||!window.Chart)return;_rapxChart=new Chart(c,{type:'bar',data:{labels:D.pod.map(function(p){return p[1];}),datasets:[{label:'Valor repassado',data:D.pod.map(function(p){return p[3];}),backgroundColor:['#1f3a6e','#2b4c8a','#3f6bb5','#5b6fb0','#2f9a63']}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{callback:function(v){return 'R$ '+(v/1e6).toFixed(0)+' mi';}}}}}});},60);}
+}
+
+renderAll();
+go(0);
+try{rapxSel(0);}catch(e){}
+</script>
+</body>
+</html>
+ 

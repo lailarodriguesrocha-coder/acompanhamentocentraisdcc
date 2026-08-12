@@ -1,0 +1,29 @@
+[2026-06-30 09:44:26] INFO    ======================================================================
+[2026-06-30 09:44:26] INFO    RAP — Receita Analytics Preditiva  |  versao 1.0.0
+[2026-06-30 09:44:26] INFO    Iniciando atualizacao automatica…
+[2026-06-30 09:44:27] INFO    Validação concluída: dados consistentes (50 linhas de arrecadação).
+[2026-06-30 09:44:27] INFO    Backup criado: Receita_20260630_094427.xlsx
+[2026-06-30 09:44:27] INFO    Painel atualizado: html/js/RAP_dados.js
+[2026-06-30 09:44:27] OK      CONCLUIDO COM SUCESSO. Abra html/index.html para visualizar.
+[2026-06-30 09:44:27] INFO    Periodo de referencia: Mai/2026  |  Tributos: ICMS, IPVA, ITCMD, IRRF, FPE
+[2026-06-30 11:04:06] INFO    ======================================================================
+[2026-06-30 11:04:06] INFO    RAP — Receita Analytics Preditiva  |  versao 1.0.0
+[2026-06-30 11:04:06] INFO    Iniciando atualizacao automatica…
+[2026-06-30 11:04:07] INFO    Validação concluída: dados consistentes (50 linhas de arrecadação).
+[2026-06-30 11:04:07] INFO    Backup criado: Receita_20260630_110407.xlsx, RAP_dados_20260630_110407.js
+[2026-06-30 11:04:07] INFO    Painel atualizado: html/js/RAP_dados.js
+[2026-06-30 11:04:07] OK      CONCLUIDO COM SUCESSO. Abra html/index.html para visualizar.
+[2026-06-30 11:04:07] INFO    Periodo de referencia: Mai/2026  |  Tributos: ICMS, IPVA, ITCMD, IRRF, FPE
+[2026-06-30 11:24:22] INFO    ======================================================================
+[2026-06-30 11:24:22] INFO    RAP — Sincronização do painel
+[2026-06-30 11:24:22] INFO    Backup do painel anterior salvo em backup/.
+[2026-06-30 11:24:22] INFO    Painel-mestre copiado para html/index.html (129 KB).
+[2026-06-30 11:24:22] INFO    Regenerando os dados do painel…
+[2026-06-30 11:24:22] INFO    ======================================================================
+[2026-06-30 11:24:22] INFO    RAP — Receita Analytics Preditiva  |  versao 1.0.0
+[2026-06-30 11:24:22] INFO    Iniciando atualizacao automatica…
+[2026-06-30 11:24:22] INFO    Validação concluída: dados consistentes (50 linhas de arrecadação).
+[2026-06-30 11:24:22] INFO    Backup criado: Receita_20260630_112422.xlsx, RAP_dados_20260630_112422.js
+[2026-06-30 11:24:22] INFO    Painel atualizado: html/js/RAP_dados.js
+[2026-06-30 11:24:22] OK      CONCLUIDO COM SUCESSO. Abra html/index.html para visualizar.
+[2026-06-30 11:24:22] INFO    Periodo de referencia: Mai/2026  |  Tributos: ICMS, IPVA, ITCMD, IRRF, FPE
